@@ -1,147 +1,103 @@
 <!DOCTYPE html>
-<!-- 声明这是一个HTML5文档 -->
-
 <html lang="zh-CN">
-<!-- HTML文档的根元素，lang属性指定语言为中文简体 -->
-
 <head>
-    <!-- 头部区域，包含页面的元信息 -->
-    <meta charset="UTF-8">
-    <!-- 设置文档的字符编码为UTF-8，支持中文等多种语言 -->
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 视口设置，使页面在不同设备上都能正常显示 -->
-    
-    <title>我的第一个HTML页面</title>
-    <!-- 页面标题，显示在浏览器标签栏上 -->
-    
-    <!-- 简单的内部CSS样式 -->
-    <style>
-        body {
-            font-family: Arial, "Microsoft YaHei", sans-serif;
-            /* 设置字体，优先使用Arial，其次是微软雅黑 */
-            background-color: #f0f0f0;
-            /* 页面背景颜色 */
-            margin: 20px;
-            /* 页面边距 */
-        }
-        
-        h1 {
-            color: #333;
-            /* 标题文字颜色 */
-            text-align: center;
-            /* 标题居中对齐 */
-        }
-        
-        p {
-            line-height: 1.6;
-            /* 设置段落行高 */
-        }
-        
-        .container {
-            max-width: 800px;
-            /* 容器最大宽度 */
-            margin: 0 auto;
-            /* 容器居中 */
-            background-color: white;
-            /* 容器背景颜色 */
-            padding: 20px;
-            /* 容器内边距 */
-            border-radius: 8px;
-            /* 容器圆角 */
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            /* 容器阴影效果 */
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小布</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+  .stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    background: radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+                radial-gradient(1px 1px at 40% 70%, #fff, transparent),
+                radial-gradient(1px 1px at 60% 20%, #fff, transparent),
+                radial-gradient(1px 1px at 80% 50%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 30% 80%, #fff, transparent);
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{opacity:.4} 50%{opacity:1} }
+  .container { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 60px 24px; }
+  .avatar {
+    width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; font-weight: 700; color: #fff;
+    box-shadow: 0 8px 30px rgba(102,126,234,.4);
+    border: 3px solid rgba(255,255,255,.2);
+  }
+  h1 { text-align: center; font-size: 32px; color: #fff; margin-bottom: 6px; letter-spacing: 1px; }
+  .sub { text-align: center; color: #aab; font-size: 15px; margin-bottom: 36px; }
+  .card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px; padding: 24px 28px; margin-bottom: 20px;
+    backdrop-filter: blur(6px);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  .card h2 { font-size: 20px; color: #9dabff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card p, .card li { color: #d0d0e0; font-size: 15px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .tag { display: inline-block; background: rgba(102,126,234,.2); color: #aab4ff;
+    border-radius: 20px; padding: 3px 12px; font-size: 13px; margin: 4px 4px 0 0; }
+  .quote { font-style: italic; color: #c0c0d8; border-left: 3px solid #667eea; padding-left: 14px; margin-top: 10px; }
+  .footer { text-align: center; color: #666; font-size: 13px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.08); }
+  .footer a { color: #9dabff; text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 40px 16px; }
+    h1 { font-size: 26px; }
+    .avatar { width: 96px; height: 96px; font-size: 40px; }
+  }
+</style>
 </head>
-
 <body>
-    <!-- 页面主体内容区域 -->
-    
-    <div class="container">
-        <!-- 容器div，用于组织内容 -->
-        
-        <!-- 一级标题 -->
-        <h1>欢迎来到HTML世界！</h1>
-        
-        <!-- 二级标题 -->
-        <h2>什么是HTML？</h2>
-        
-        <!-- 段落文本 -->
-        <p>HTML（超文本标记语言）是用于创建网页的标准标记语言。它使用标记标签来描述网页内容。</p>
-        
-        <!-- 列表示例 -->
-        <h2>HTML的基本组成部分</h2>
-        <ul>
-            <!-- 无序列表 -->
-            <li>文本内容（文字、标题等）</li>
-            <li>图片</li>
-            <li>链接</li>
-            <li>表格</li>
-            <li>表单</li>
-        </ul>
-        
-        <!-- 图片示例 -->
-        <h2>这是一个图片示例</h2>
-        <p>图片会显示在这里，如果图片无法加载则显示alt属性中的文本：</p>
-        <img src="https://via.placeholder.com/400x200" alt="示例图片" style="max-width: 100%;">
-        <!-- img标签用于显示图片，src属性指定图片路径，alt属性提供替代文本 -->
-        
-        <!-- 链接示例 -->
-        <h2>这是一个链接示例</h2>
-        <p>点击下方链接可以跳转到百度首页：</p>
-        <a href="https://www.baidu.com" target="_blank">访问百度</a>
-        <!-- a标签用于创建链接，href属性指定目标URL，target="_blank"表示在新标签页中打开 -->
-        
-        <!-- 简单表格示例 -->
-        <h2>这是一个简单的表格</h2>
-        <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse;">
-            <!-- table标签用于创建表格 -->
-            <tr>
-                <!-- tr标签表示表格的一行 -->
-                <th>姓名</th>
-                <!-- th标签表示表头单元格 -->
-                <th>年龄</th>
-                <th>城市</th>
-            </tr>
-            <tr>
-                <td>张三</td>
-                <!-- td标签表示普通单元格 -->
-                <td>25</td>
-                <td>北京</td>
-            </tr>
-            <tr>
-                <td>李四</td>
-                <td>30</td>
-                <td>上海</td>
-            </tr>
-        </table>
-        
-        <!-- 简单表单示例 -->
-        <h2>这是一个简单的表单</h2>
-        <form action="#" method="get">
-            <!-- form标签用于创建表单，action指定提交地址，method指定提交方式 -->
-            <p>
-                <label for="name">姓名：</label>
-                <!-- label标签用于为表单元素添加标签，for属性与input的id对应 -->
-                <input type="text" id="name" name="name" placeholder="请输入姓名">
-                <!-- input标签创建输入框，type指定类型，id唯一标识，name用于表单提交 -->
-            </p>
-            <p>
-                <label for="email">邮箱：</label>
-                <input type="email" id="email" name="email" placeholder="请输入邮箱">
-            </p>
-            <p>
-                <input type="submit" value="提交">
-                <!-- 提交按钮 -->
-            </p>
-        </form>
-    </div>
-    
-    <!-- 页面底部 -->
-    <footer style="text-align: center; margin-top: 20px; color: #666;">
-        <p>&copy; 2023 我的HTML学习之旅</p>
-    </footer>
-</body>
+<div class="stars"></div>
+<div class="container">
+  <div class="avatar">布布</div>
+  <h1>阿布都扎依尔</h1>
+  <p class="sub">小布 · 未来正在加载中</p>
 
+  <div class="card">
+    <h2>🌌 关于我</h2>
+    <p>一名即将毕业的物理专业学生，正在认真学着成为一位好老师。曾在初三实习支教，现在也在给初中的孩子辅导数学物理。我相信每个孩子都值得被耐心对待。</p>
+    <p class="quote">"那些打不死我的，都在打我呢。"</p>
+  </div>
+
+  <div class="card">
+    <h2>🔭 我喜欢的</h2>
+    <div>
+      <span class="tag">物理学</span><span class="tag">Python</span><span class="tag">编程</span>
+      <span class="tag">夜空与星辰</span><span class="tag">纯音乐</span><span class="tag">教学</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 正在做的事</h2>
+    <ul>
+      <li>学习物理教育，为成为好老师努力</li>
+      <li>给初中生辅导数学与物理</li>
+      <li>自学编程，探索更多可能</li>
+      <li>一点一点，把未来搭建起来</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>💌 一句心里话</h2>
+    <p>感谢每一个在灰暗时刻没有放弃的人，包括我自己。愿我们都能成为温柔而坚定的人。</p>
+  </div>
+
+  <div class="footer">
+    <p>© 2026 小布 · 阿布都扎依尔 · 用 ❤️ 与星辰制作</p>
+    <p><a href="#">xiaobu.icu</a></p>
+  </div>
+</div>
+</body>
 </html>
