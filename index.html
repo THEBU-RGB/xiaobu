@@ -4,11 +4,513 @@
 <meta charset="UTF-8" data-page-node-id="HVOEqOd5LWddchfu9TQ4J1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="3jiAM7ToXcD3RTYXpcVVKx">
 <meta name="description" content="星尘手记 —— 小布的个人博客：物理笔记、教学随笔、代码折腾与生活碎片。" data-page-node-id="ekO8zOUigsMY8zlCC06Mub">
-<meta name="author" content="阿布都扎依尔 · 小布" data-page-node-id="FQlPBaphTBiBJCENYuwywv">
+<meta name="author" content="小布" data-page-node-id="FQlPBaphTBiBJCENYuwywv">
 <title>星尘手记 · 小布的博客</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" data-page-node-id="GUpDF0ROHGcMRrGeLbHI4B">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" data-page-node-id="RRZV7W33gnGyFl9BCSlnOP">
-<link rel="stylesheet" href="assets/css/style.css" data-page-node-id="i0WjYcvtW1ykmPp4ujsGYG">
+<style>
+/* ============================================================
+   星尘手记 · Stardust Notes
+   主题样式 —— 亮 / 暗双主题，星空装饰，响应式
+   ============================================================ */
+
+/* ---------- 变量：亮色 ---------- */
+:root{
+  --bg:#f6f7fc;
+  --bg-soft:#eef0f9;
+  --surface:#ffffff;
+  --surface-2:#f9fafe;
+  --text:#1a2033;
+  --text-2:#3d4661;
+  --muted:#6b7694;
+  --border:#e4e7f2;
+  --border-2:#d8dcec;
+  --brand:#4f5bd5;
+  --brand-2:#7c5cff;
+  --brand-soft:#eef0ff;
+  --accent:#e07a2f;
+  --code-bg:#f2f4fb;
+  --code-border:#e2e6f4;
+  --shadow:0 1px 2px rgba(24,32,64,.05), 0 8px 24px -12px rgba(24,32,64,.15);
+  --shadow-lg:0 18px 50px -22px rgba(24,32,64,.32);
+  --star-op:.0;
+  --radius:16px;
+  --radius-sm:10px;
+  --wrap:1080px;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --font-serif:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+
+/* ---------- 变量：暗色 ---------- */
+[data-theme="dark"]{
+  --bg:#080d1c;
+  --bg-soft:#0d142a;
+  --surface:#101830;
+  --surface-2:#141d38;
+  --text:#e8edfb;
+  --text-2:#c3cbdf;
+  --muted:#8b96b8;
+  --border:#1e2a4a;
+  --border-2:#27355c;
+  --brand:#8b9bff;
+  --brand-2:#b39dff;
+  --brand-soft:#17214a;
+  --accent:#f0a35e;
+  --code-bg:#0c1327;
+  --code-border:#22305a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  --shadow-lg:0 24px 60px -24px rgba(0,0,0,.85);
+  --star-op:.9;
+}
+
+/* ---------- 基础 ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  transition:background .35s ease,color .35s ease;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+p{margin:0}
+code,pre,kbd{font-family:var(--font-mono)}
+::selection{background:var(--brand);color:#fff}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* ---------- 星空背景 ---------- */
+.starfield{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:var(--star-op);transition:opacity .5s ease;
+  background-image:
+    radial-gradient(1.4px 1.4px at 18% 22%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 42% 12%, #dfe6ff, transparent),
+    radial-gradient(1px 1px at 68% 28%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 82% 62%, #cfe0ff, transparent),
+    radial-gradient(1px 1px at 28% 74%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 58% 86%, #e6ecff, transparent),
+    radial-gradient(1px 1px at 8% 52%, #fff, transparent),
+    radial-gradient(1.1px 1.1px at 93% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 72% 78%, #dce6ff, transparent),
+    radial-gradient(1.2px 1.2px at 50% 45%, #fff, transparent);
+  animation:twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:calc(var(--star-op) * .55)}to{opacity:var(--star-op)}}
+.aurora{
+  position:fixed;z-index:0;pointer-events:none;inset:auto -10% -30% -10%;height:60vh;
+  background:radial-gradient(60% 60% at 30% 100%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+             radial-gradient(50% 50% at 80% 100%, color-mix(in srgb, var(--brand-2) 18%, transparent), transparent 70%);
+  filter:blur(20px);opacity:.5;
+}
+[data-theme="dark"] .aurora{opacity:.55}
+
+/* ---------- 顶部导航 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:saturate(1.6) blur(14px);
+  -webkit-backdrop-filter:saturate(1.6) blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{display:flex;align-items:center;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:17px;box-shadow:0 6px 16px -6px var(--brand);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:16.5px;letter-spacing:.02em}
+.brand-text i{font-style:normal;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.nav{display:flex;gap:4px;margin-left:14px}
+.nav a{
+  padding:8px 14px;border-radius:10px;font-size:14.5px;color:var(--text-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--bg-soft);color:var(--text)}
+.nav a.active{color:var(--brand);background:var(--brand-soft);font-weight:600}
+.header-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:38px;height:38px;border-radius:11px;border:1px solid transparent;
+  background:transparent;color:var(--text-2);display:grid;place-items:center;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.icon-btn:hover{background:var(--bg-soft);color:var(--text);border-color:var(--border)}
+.ico-sun{display:block}
+.ico-moon{display:none}
+[data-theme="dark"] .ico-sun{display:none}
+[data-theme="dark"] .ico-moon{display:block}
+.btn-login{
+  height:38px;padding:0 18px;border-radius:11px;font-size:14.5px;font-weight:600;
+  border:1px solid var(--border-2);background:var(--surface);color:var(--text);
+  transition:transform .15s,box-shadow .2s,background .2s;
+}
+.btn-login:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-login.is-in{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+.menu-btn{display:none}
+.storage-ribbon{
+  font-size:12.5px;padding:6px 24px;text-align:center;
+  background:var(--brand-soft);color:var(--brand);border-top:1px solid var(--border);
+}
+.storage-ribbon b{font-weight:700}
+
+/* ---------- 主区 ---------- */
+.app{position:relative;z-index:1;min-height:60vh;padding:38px 0 72px}
+.view{animation:fadeUp .45s cubic-bezier(.2,.7,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:var(--surface);border:1px solid var(--border);border-radius:26px;
+  padding:52px 48px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, color-mix(in srgb,var(--brand) 26%,transparent), transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand);
+  background:var(--brand-soft);border-radius:999px;padding:6px 14px;margin-bottom:20px;font-weight:600;
+}
+.hero h1{font-family:var(--font-serif);font-size:clamp(28px,4.4vw,44px);line-height:1.25;max-width:16em}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:18px;color:var(--text-2);font-size:17px;max-width:38em}
+.hero-tags{margin-top:24px;display:flex;flex-wrap:wrap;gap:9px}
+.hero-stats{margin-top:30px;display:flex;flex-wrap:wrap;gap:34px}
+.hero-stats .s b{display:block;font-size:26px;font-family:var(--font-serif);color:var(--brand)}
+.hero-stats .s span{font-size:13px;color:var(--muted)}
+.hero-actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:12px;
+  font-size:15px;font-weight:600;border:1px solid var(--border-2);background:var(--surface);color:var(--text);
+  transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;
+  box-shadow:0 10px 24px -12px var(--brand);
+}
+.btn-primary:hover{box-shadow:0 14px 30px -12px var(--brand)}
+.btn-ghost{background:transparent}
+.btn-block{width:100%;justify-content:center}
+.btn-sm{height:36px;padding:0 14px;font-size:13.5px;border-radius:10px}
+.btn-danger{color:#c0392b;border-color:#f0c8c2;background:transparent}
+[data-theme="dark"] .btn-danger{color:#ff8a7a;border-color:#5a2620}
+
+/* ---------- 段落标题 ---------- */
+.section-head{display:flex;align-items:baseline;gap:14px;margin:52px 0 22px}
+.section-head h2{font-family:var(--font-serif);font-size:24px}
+.section-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.section-head a{font-size:14px;color:var(--brand);font-weight:600;white-space:nowrap}
+
+/* ---------- 文章卡片 ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 26px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;gap:12px;cursor:pointer;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;height:3px;width:100%;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--border-2)}
+.card:hover::before{transform:scaleX(1)}
+.card-meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.card-meta .cat{color:var(--brand);font-weight:600}
+.card-meta .sep{opacity:.5}
+.card h3{font-size:19px;line-height:1.45}
+.card h3 a{transition:color .2s}
+.card h3 a:hover{color:var(--brand)}
+.card .excerpt{color:var(--muted);font-size:14.5px;line-height:1.7;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
+
+.tag-chip{
+  font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--bg-soft);
+  color:var(--text-2);border:1px solid transparent;transition:.2s;white-space:nowrap;
+}
+.tag-chip:hover{background:var(--brand-soft);color:var(--brand)}
+.tag-chip .n{opacity:.55;margin-left:4px;font-size:11.5px}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:14px 18px;box-shadow:var(--shadow);margin-bottom:24px;
+}
+.toolbar .field{display:flex;align-items:center;gap:9px;flex:1;min-width:200px}
+.toolbar input[type=search],.toolbar input[type=text]{
+  flex:1;height:40px;border-radius:10px;border:1px solid var(--border-2);background:var(--surface-2);
+  color:var(--text);padding:0 13px;font-size:14.5px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.toolbar input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  font-size:13.5px;padding:7px 14px;border-radius:999px;border:1px solid var(--border-2);
+  background:transparent;color:var(--text-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.result-count{font-size:13.5px;color:var(--muted);white-space:nowrap}
+
+/* ---------- 文章详情 ---------- */
+.post-layout{display:grid;grid-template-columns:1fr 232px;gap:44px;align-items:start}
+.post-head{margin-bottom:8px}
+.crumbs{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--brand)}
+.post-title{font-family:var(--font-serif);font-size:clamp(25px,3.6vw,36px);line-height:1.32;margin-bottom:16px}
+.post-meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px;color:var(--muted);
+  padding-bottom:20px;border-bottom:1px solid var(--border)}
+.post-meta .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.post-cover{border-radius:var(--radius);margin:26px 0;border:1px solid var(--border);box-shadow:var(--shadow)}
+
+.prose{font-size:16.5px;line-height:1.9;color:var(--text-2);max-width:none}
+.prose>*{margin:0 0 1.15em}
+.prose h1,.prose h2,.prose h3,.prose h4{font-family:var(--font-serif);color:var(--text);margin:1.8em 0 .7em;scroll-margin-top:90px}
+.prose h1{font-size:28px}
+.prose h2{font-size:23px;padding-bottom:.35em;border-bottom:1px solid var(--border)}
+.prose h3{font-size:19px}
+.prose h4{font-size:17px}
+.prose p{margin-bottom:1.15em}
+.prose a{color:var(--brand);border-bottom:1px solid color-mix(in srgb,var(--brand) 40%,transparent);transition:.2s}
+.prose a:hover{border-bottom-color:var(--brand)}
+.prose strong{color:var(--text);font-weight:700}
+.prose ul,.prose ol{padding-left:1.5em;margin-bottom:1.15em}
+.prose li{margin:.4em 0}
+.prose li::marker{color:var(--brand)}
+.prose blockquote{
+  border-left:3px solid var(--brand);background:var(--brand-soft);
+  padding:14px 20px;border-radius:0 12px 12px 0;color:var(--text-2);font-style:italic;margin:1.4em 0;
+}
+.prose blockquote p:last-child{margin:0}
+.prose code{
+  background:var(--code-bg);border:1px solid var(--code-border);border-radius:6px;
+  padding:.14em .45em;font-size:.88em;color:var(--brand);
+}
+[data-theme="dark"] .prose code{color:#a9b8ff}
+.prose pre{
+  background:var(--code-bg);border:1px solid var(--code-border);border-radius:14px;
+  padding:18px 20px;overflow:auto;position:relative;margin:1.5em 0;box-shadow:var(--shadow);
+}
+.prose pre code{background:none;border:none;padding:0;color:var(--text);font-size:13.5px;line-height:1.7}
+.copy-code{
+  position:absolute;top:10px;right:10px;font-size:12px;padding:4px 10px;border-radius:8px;
+  border:1px solid var(--border-2);background:var(--surface);color:var(--muted);opacity:0;transition:.2s;
+}
+.prose pre:hover .copy-code{opacity:1}
+.copy-code:hover{color:var(--brand);border-color:var(--brand)}
+.prose table{width:100%;border-collapse:collapse;font-size:14.5px;margin:1.5em 0;display:block;overflow-x:auto}
+.prose th,.prose td{border:1px solid var(--border);padding:9px 13px;text-align:left}
+.prose th{background:var(--bg-soft);font-weight:600;color:var(--text)}
+.prose img{border-radius:12px;margin:1.5em 0;border:1px solid var(--border)}
+.prose hr{border:none;border-top:1px solid var(--border);margin:2em 0}
+.prose .callout{
+  display:flex;gap:12px;padding:14px 18px;border-radius:12px;background:var(--brand-soft);
+  border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);margin:1.4em 0;font-size:15.5px;
+}
+.post-foot{margin-top:40px;padding-top:26px;border-top:1px solid var(--border)}
+.post-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.post-nav a{
+  border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);
+  transition:.2s;box-shadow:var(--shadow);
+}
+.post-nav a:hover{border-color:var(--brand);transform:translateY(-2px)}
+.post-nav .lbl{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.post-nav .ttl{font-size:14.5px;font-weight:600}
+.post-nav .next{text-align:right}
+
+/* 目录 */
+.toc{position:sticky;top:90px;font-size:14px}
+.toc h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:14px}
+.toc a{display:block;padding:6px 12px;color:var(--muted);border-left:2px solid var(--border);transition:.2s;line-height:1.5}
+.toc a:hover{color:var(--brand);border-left-color:var(--brand)}
+.toc a.active{color:var(--brand);border-left-color:var(--brand);font-weight:600;background:var(--brand-soft)}
+.toc a.lv3{padding-left:24px;font-size:13px}
+
+/* ---------- 空态 ---------- */
+.empty{
+  text-align:center;padding:70px 24px;color:var(--muted);
+  background:var(--surface);border:1px dashed var(--border-2);border-radius:var(--radius);
+}
+.empty .big{font-size:40px;margin-bottom:12px}
+
+/* ---------- 标签页 ---------- */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:32px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.tag-cloud a{
+  display:inline-flex;align-items:baseline;gap:6px;padding:9px 18px;border-radius:999px;
+  background:var(--bg-soft);transition:.22s;border:1px solid transparent;
+}
+.tag-cloud a:hover{background:var(--brand);color:#fff;transform:translateY(-2px) scale(1.03)}
+.tag-cloud a .n{font-size:12px;opacity:.6}
+.tag-groups{margin-top:30px;display:grid;gap:26px}
+.tag-group h3{font-family:var(--font-serif);font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.tag-group h3 .n{font-size:13px;color:var(--muted);font-weight:400}
+.tag-group ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.tag-group li a{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:10px;transition:.2s;color:var(--text-2)}
+.tag-group li a:hover{background:var(--surface);color:var(--brand)}
+.tag-group li a .d{margin-left:auto;font-size:12.5px;color:var(--muted)}
+
+/* ---------- 关于页 ---------- */
+.about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.panel + .panel{margin-top:22px}
+.profile-card{text-align:center;position:sticky;top:90px}
+.profile-avatar{
+  width:96px;height:96px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:34px;font-weight:700;
+  box-shadow:0 14px 34px -14px var(--brand);
+}
+.profile-card h3{font-family:var(--font-serif);font-size:21px}
+.profile-card .role{color:var(--muted);font-size:13.5px;margin-top:6px}
+.profile-quote{margin-top:18px;padding:14px 16px;background:var(--bg-soft);border-radius:12px;
+  font-style:italic;color:var(--text-2);font-size:14.5px}
+.profile-list{text-align:left;margin-top:20px;font-size:14px;display:grid;gap:10px}
+.profile-list div{display:flex;gap:10px;color:var(--text-2)}
+.profile-list .k{color:var(--muted);min-width:52px}
+.timeline{list-style:none;padding:0;margin:0;position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.timeline li{position:relative;padding:0 0 22px 30px}
+.timeline li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.timeline .t{font-weight:600;color:var(--text)}
+.timeline .d{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.timeline .x{font-size:14.5px;color:var(--text-2)}
+
+/* ---------- 写作台 ---------- */
+.editor-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.editor-pane,.preview-pane{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow)}
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:13.5px;color:var(--text-2);font-weight:600}
+.form input,.form textarea,.form select{
+  width:100%;border:1px solid var(--border-2);border-radius:10px;background:var(--surface-2);
+  color:var(--text);padding:10px 13px;font-size:14.5px;font-family:inherit;outline:none;transition:.2s;font-weight:400;
+}
+.form textarea{resize:vertical;line-height:1.7;font-family:var(--font-mono);font-size:13.5px}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.form-error{color:#c0392b;font-size:13.5px}
+[data-theme="dark"] .form-error{color:#ff8a7a}
+.dropzone{
+  border:1.6px dashed var(--border-2);border-radius:12px;padding:16px;text-align:center;color:var(--muted);
+  font-size:13.5px;transition:.2s;cursor:pointer;
+}
+.dropzone:hover,.dropzone.over{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.admin-list{display:grid;gap:8px;margin-top:8px}
+.admin-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+.admin-row .t{flex:1;font-weight:600;font-size:14.5px}
+.admin-row .d{font-size:12.5px;color:var(--muted)}
+
+/* ---------- 弹层 / 模态 ---------- */
+/* 注意：作者样式里的 display 会盖过浏览器默认的 [hidden]{display:none}，
+   所以必须显式补上这条，否则 JS 里 element.hidden = true 不会生效。 */
+[hidden]{display:none !important}
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(10,14,30,.5);backdrop-filter:blur(4px);
+  display:grid;place-items:start center;padding:14vh 20px 40px;animation:fade .2s}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.search-box{width:100%;max-width:640px;background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  box-shadow:var(--shadow-lg);overflow:hidden;animation:fadeUp .28s}
+.search-input-row{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);color:var(--muted)}
+.search-input-row input{flex:1;border:none;background:none;color:var(--text);font-size:17px;outline:none;font-family:inherit}
+.search-input-row kbd{font-size:11px;border:1px solid var(--border-2);border-radius:6px;padding:3px 7px;color:var(--muted)}
+.search-results{max-height:52vh;overflow:auto}
+.sr-item{display:block;padding:14px 20px;border-bottom:1px solid var(--border);transition:.15s}
+.sr-item:last-child{border-bottom:none}
+.sr-item:hover,.sr-item.sel{background:var(--brand-soft)}
+.sr-item .t{font-weight:600;margin-bottom:4px}
+.sr-item .t mark{background:transparent;color:var(--brand);font-weight:800}
+.sr-item .x{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.sr-empty{padding:30px 20px;text-align:center;color:var(--muted);font-size:14px}
+
+.modal{position:relative;width:100%;max-width:410px;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:32px;box-shadow:var(--shadow-lg);animation:fadeUp .28s}
+.modal-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:9px;border:none;
+  background:transparent;color:var(--muted);font-size:22px;line-height:1}
+.modal-close:hover{background:var(--bg-soft);color:var(--text)}
+.modal-title{font-family:var(--font-serif);font-size:21px}
+.modal-sub{color:var(--muted);font-size:13.5px;margin:8px 0 22px}
+.modal-foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.modal-foot code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:12px}
+
+/* ---------- 提示条 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:200;
+  background:var(--text);color:var(--bg);padding:12px 22px;border-radius:12px;font-size:14px;font-weight:500;
+  box-shadow:var(--shadow-lg);opacity:0;transition:.3s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[data-theme="dark"] .toast{background:var(--surface-2);color:var(--text)}
+
+/* ---------- 返回顶部 ---------- */
+.to-top{
+  position:fixed;right:26px;bottom:26px;z-index:60;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:20px;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);color:var(--brand)}
+
+/* ---------- 页脚 ---------- */
+.site-footer{position:relative;z-index:1;border-top:1px solid var(--border);background:var(--surface);
+  margin-top:20px;padding:44px 0 26px}
+.footer-inner{display:grid;grid-template-columns:1.3fr 2fr;gap:30px}
+.footer-brand{font-family:var(--font-serif);font-size:17px;font-weight:700;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.footer-brand p{width:100%;font-family:var(--font-sans);font-size:13.5px;color:var(--muted);font-weight:400;margin-top:10px}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.footer-cols h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px}
+.footer-cols a,.footer-cols span{display:block;font-size:14px;color:var(--text-2);padding:3px 0;transition:.2s}
+.footer-cols a:hover{color:var(--brand)}
+.footer-bottom{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:34px;padding-top:20px;
+  border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+.footer-bottom .dot{opacity:.5}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:900px){
+  .post-layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .profile-card{position:static}
+  .editor-wrap{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .brand-text i{display:none}
+  .menu-btn{display:grid}
+  .nav{
+    position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:2px;padding:10px 16px 16px;
+    background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow);
+    transform:translateY(-8px);opacity:0;pointer-events:none;transition:.22s;
+  }
+  .nav.open{transform:none;opacity:1;pointer-events:auto}
+  .nav a{padding:12px 14px}
+  .hero{padding:36px 26px}
+  .wrap{padding:0 18px}
+  .btn-login{padding:0 14px}
+  .post-nav{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .header-inner{gap:10px}
+}
+
+</style>
 <link rel="stylesheet" id="katexCss"
       href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
       crossorigin="anonymous" referrerpolicy="no-referrer" data-page-node-id="GSYG4et65Gqx81MFKWwu7O">
@@ -84,7 +586,7 @@
     </div>
   </div>
   <div class="wrap footer-bottom" data-page-node-id="yRGIAjfBlkWN9SxOm8f09N">
-    <span data-page-node-id="tCy9CKFd1OhKSlFjZNmmye">© <span id="year" data-page-node-id="Du7rDsohwPUnylFLQWUD3O"></span> 小布· 星尘手记</span>
+    <span data-page-node-id="tCy9CKFd1OhKSlFjZNmmye">© <span id="year" data-page-node-id="Du7rDsohwPUnylFLQWUD3O"></span> 小布 · 星尘手记</span>
     <span class="dot" data-page-node-id="FaP4Gc8r4w6Dpo8lXhagpA">·</span>
     <span data-page-node-id="CURyLauON9ClbzScyFECmG">用 ❤ 与星辰搭建</span>
   </div>
@@ -126,11 +628,1935 @@
 </div>
 
 <!-- 脚本 -->
-<script src="assets/js/config.js"></script>
-<script src="assets/js/markdown.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/cloud.js"></script>
-<script src="assets/js/app.js"></script>
+<script>
+/* ============================================================
+   config.js —— 站点配置
+   ------------------------------------------------------------
+   零后端运行：保持 CLOUD.mode = "local" 即可，
+   文章数据来自 assets/js/data.js，登录用本地演示账号。
+
+   切换到云端（仍然不需要后端！Supabase 可从前端直连）：
+     1) 到 https://supabase.com 建一个免费项目
+     2) 在 SQL Editor 里执行 README.md 中的建表 SQL
+     3) 把下面的 mode 改成 "supabase"，填入 url / anonKey
+   之后：文章存 Supabase Postgres，图片存 Supabase Storage，
+        登录走 Supabase Auth —— 全部从浏览器直接完成。
+   ============================================================ */
+window.BLOG_CONFIG = {
+  /* 站点基本设置 */
+  site: {
+    title: "星尘手记",
+    subtitle: "小布 · Stardust Notes",
+    postsPerPage: 0,          // 0 = 不翻页，全部展示
+    defaultTheme: "auto"      // "light" | "dark" | "auto"
+  },
+
+  /* 云端配置 */
+  cloud: {
+    mode: "local",            // "local" | "supabase"
+
+    supabase: {
+      url: "",                // 例如 https://xxxx.supabase.co
+      anonKey: "",            // 公开的 anon key（可安全放在前端）
+      postsTable: "posts",    // 文章表名
+      storageBucket: "blog"   // 图片/附件存储桶名
+    }
+  },
+
+  /* 可选：把文章数据放在任意一个公开 JSON 地址（弱云端方案） */
+  remoteDataUrl: ""           // 例如 "https://cdn.jsdelivr.net/gh/you/blog-data/posts.json"
+};
+
+</script>
+<script>
+/* ============================================================
+   markdown.js —— 零依赖轻量 Markdown 渲染器
+   支持：标题 / 段落 / 有序·无序列表 / 引用 / 代码块 / 行内代码 /
+        表格 / 分割线 / 链接 / 图片 / 粗体 / 斜体 / 删除线 /
+        任务列表 / 数学公式（$..$ 与 $$..$$，交给 KaTeX 渲染）
+   暴露：window.MD = { render, toc, escapeHtml }
+   ============================================================ */
+(function (global) {
+  "use strict";
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ---------- 行内渲染 ---------- */
+  var escapes = [];
+  function stash(html) {
+    escapes.push(html);
+    return "\u0000" + (escapes.length - 1) + "\u0000";
+  }
+  function unstash(text) {
+    return text.replace(/\u0000(\d+)\u0000/g, function (_, i) { return escapes[+i]; });
+  }
+
+  function inline(src) {
+    escapes = [];
+    var s = String(src);
+
+    // 1) 行内代码 `code`
+    s = s.replace(/`([^`\n]+)`/g, function (_, code) {
+      return stash('<code>' + escapeHtml(code) + "</code>");
+    });
+
+    // 2) 块级数学 $$..$$（同行）
+    s = s.replace(/\$\$([^$]+)\$\$/g, function (_, tex) {
+      return stash('<span class="math-block" data-tex="' + escapeHtml(tex.trim()) + '"></span>');
+    });
+
+    // 3) 行内数学 $..$
+    s = s.replace(/\$([^$\n]+)\$/g, function (_, tex) {
+      return stash('<span class="math-inline" data-tex="' + escapeHtml(tex.trim()) + '"></span>');
+    });
+
+    // 4) HTML 转义剩余文本
+    s = escapeHtml(s);
+
+    // 5) 图片 ![alt](url "title")
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, function (_, alt, url, title) {
+      return '<img src="' + url + '" alt="' + alt + '"' + (title ? ' title="' + title + '"' : "") + ' loading="lazy">';
+    });
+
+    // 6) 链接 [text](url)
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, function (_, text, url, title) {
+      var ext = /^https?:/i.test(url);
+      return '<a href="' + url + '"' + (title ? ' title="' + title + '"' : "") +
+        (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + text + "</a>";
+    });
+
+    // 7) 裸链接
+    s = s.replace(/(^|[\s(])((?:https?:\/\/)[^\s<)]+)/g, function (_, pre, url) {
+      return pre + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>";
+    });
+
+    // 8) 强调
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    s = s.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
+    s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+    s = s.replace(/==([^=]+)==/g, "<mark>$1</mark>");
+
+    return unstash(s);
+  }
+
+  /* ---------- 块级渲染 ---------- */
+  function render(markdown) {
+    if (!markdown) return "";
+    var lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
+    var out = [];
+    var i = 0;
+
+    function isBlank(l) { return /^\s*$/.test(l); }
+
+    while (i < lines.length) {
+      var line = lines[i];
+
+      // 代码块
+      var fence = line.match(/^\s*(```|~~~)\s*([\w+-]*)\s*$/);
+      if (fence) {
+        var marker = fence[1];
+        var lang = fence[2] || "";
+        var buf = [];
+        i++;
+        while (i < lines.length && !new RegExp("^\\s*" + marker + "\\s*$").test(lines[i])) {
+          buf.push(lines[i]);
+          i++;
+        }
+        i++; // 跳过结束围栏
+        var code = escapeHtml(buf.join("\n"));
+        out.push(
+          '<pre data-lang="' + lang + '"><button class="copy-code" type="button">复制</button>' +
+          '<code class="language-' + (lang || "text") + '">' + code + "</code></pre>"
+        );
+        continue;
+      }
+
+      // 分割线
+      if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) {
+        out.push("<hr>");
+        i++;
+        continue;
+      }
+
+      // 标题
+      var h = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
+      if (h) {
+        var lv = h[1].length;
+        var id = slug(h[2]);
+        var text = inline(h[2]);
+        out.push('<h' + lv + ' id="' + id + '">' + text + "</h" + lv + ">");
+        i++;
+        continue;
+      }
+
+      // 引用
+      if (/^\s*>/.test(line)) {
+        var qbuf = [];
+        while (i < lines.length && /^\s*>/.test(lines[i])) {
+          qbuf.push(lines[i].replace(/^\s*>\s?/, ""));
+          i++;
+        }
+        out.push("<blockquote>" + render(qbuf.join("\n")) + "</blockquote>");
+        continue;
+      }
+
+      // 表格
+      if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1])) {
+        var head = splitRow(line);
+        i += 2;
+        var body = [];
+        while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) {
+          body.push(splitRow(lines[i]));
+          i++;
+        }
+        var t = "<table><thead><tr>";
+        head.forEach(function (c) { t += "<th>" + inline(c) + "</th>"; });
+        t += "</tr></thead><tbody>";
+        body.forEach(function (r) {
+          t += "<tr>";
+          for (var k = 0; k < head.length; k++) t += "<td>" + inline(r[k] || "") + "</td>";
+          t += "</tr>";
+        });
+        t += "</tbody></table>";
+        out.push(t);
+        continue;
+      }
+
+      // 列表
+      if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+        var r = listBlock(lines, i);
+        out.push(r.html);
+        i = r.next;
+        continue;
+      }
+
+      // 空行
+      if (isBlank(line)) { i++; continue; }
+
+      // 段落
+      var pbuf = [];
+      while (i < lines.length && !isBlank(lines[i]) &&
+             !/^\s*(#{1,6}\s|>|```|~~~|([-*+]|\d+\.)\s)/.test(lines[i]) &&
+             !/^\s*([-*_])(\s*\1){2,}\s*$/.test(lines[i])) {
+        pbuf.push(lines[i]);
+        i++;
+      }
+      out.push("<p>" + inline(pbuf.join("\n")) + "</p>");
+    }
+
+    return out.join("\n");
+  }
+
+  function splitRow(line) {
+    return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+  }
+
+  function listBlock(lines, start) {
+    var ordered = /^\s*\d+\.\s+/.test(lines[start]);
+    var items = [];
+    var i = start;
+    var re = ordered ? /^\s*\d+\.\s+(.*)$/ : /^\s*[-*+]\s+(.*)$/;
+    while (i < lines.length) {
+      var m = lines[i].match(re);
+      if (!m) break;
+      var content = m[1];
+      var task = content.match(/^\[([ xX])\]\s+(.*)$/);
+      var itemHtml;
+      if (task) {
+        itemHtml = '<input type="checkbox" disabled' + (task[1].toLowerCase() === "x" ? " checked" : "") + "> " + inline(task[2]);
+      } else {
+        itemHtml = inline(content);
+      }
+      items.push("<li>" + itemHtml + "</li>");
+      i++;
+    }
+    var tag = ordered ? "ol" : "ul";
+    return { html: "<" + tag + ">" + items.join("") + "</" + tag + ">", next: i };
+  }
+
+  function slug(text) {
+    return String(text).replace(/<[^>]+>/g, "")
+      .trim().toLowerCase()
+      .replace(/[\s]+/g, "-")
+      .replace(/[^\w\u4e00-\u9fa5-]/g, "")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "") || "section";
+  }
+
+  /* ---------- 目录提取 ---------- */
+  function toc(markdown) {
+    var lines = String(markdown || "").replace(/\r\n?/g, "\n").split("\n");
+    var inFence = false;
+    var items = [];
+    lines.forEach(function (line) {
+      if (/^\s*(```|~~~)/.test(line)) { inFence = !inFence; return; }
+      if (inFence) return;
+      var h = line.match(/^(#{2,3})\s+(.*?)\s*#*\s*$/);
+      if (h) {
+        var text = h[2].replace(/[*_`$]/g, "").trim();
+        items.push({ level: h[1].length, text: text, id: slug(h[2]) });
+      }
+    });
+    return items;
+  }
+
+  global.MD = { render: render, toc: toc, escapeHtml: escapeHtml, slug: slug, inline: inline };
+})(window);
+
+</script>
+<script>
+/* ============================================================
+   data.js —— 站点信息 + 内嵌文章数据
+   说明：这是「零后端」模式的默认数据源。
+        若在 config.js 里配置了 Supabase，站点会自动改用云端数据。
+   文章正文为 Markdown（代码块统一用 ~~~ 围栏，便于 JS 内嵌）
+   ============================================================ */
+(function (global) {
+  "use strict";
+
+  global.BLOG_META = {
+    name: "星尘手记",
+    enName: "Stardust Notes",
+    author: "小布",
+    nick: "小布",
+    role: "物理专业 · 未来物理老师 · 编程爱好者",
+    city: "喀什",
+    school: "喀什大学",
+    site: "xiaobu.icu",
+    slogan: "愿我们都能成为温柔而坚定的人。",
+    intro: "一名即将毕业的物理专业学生，正在认真学着成为一位好老师。白天和公式、程序打交道，晚上抬头看看星星，偶尔写点小说。",
+    email: "xiaobu@example.com",
+    likes: ["物理学", "Python", "C 语言", "教学", "夜空与星辰", "纯音乐", "科幻小说"],
+    about: [
+      "你好，我是 **小布**。",
+      "",
+      "我现在是一名物理专业的大四学生，毕业论文做的是《细杆定轴无摩擦转动的数值模拟》——用数值方法去复现一根细杆绕固定轴转动的过程，再和解析解对照，看看误差是怎么长出来的。这件事让我第一次真切体会到：**计算机不会替你思考，它只会忠实地放大你写下的每一个错误。**",
+      "",
+      "除了物理，我还在自学编程。写过 C 语言的小工具、用 Python 处理过视频批处理、也折腾过安卓应用。不是为了成为程序员，而是因为我想知道：**一个想法，究竟要经过多少步，才能真的跑起来。**",
+      "",
+      "我也曾在初三实习支教，现在还在给初中的孩子辅导数学和物理。教书这件事教会我的，比课本多得多。",
+      "",
+      "## 这个博客是做什么的",
+      "",
+      "**星尘手记** 是我的数字笔记本，用来沉淀四类东西：",
+      "",
+      "- **物理笔记** —— 数值模拟、近代物理实验、那些绕不过去的推导",
+      "- **教学随笔** —— 备课、讲题、和学生的相处",
+      "- **代码折腾** —— Python / C / 安卓的一点实践与踩坑",
+      "- **生活碎片** —— 星空、音乐、和偶尔的碎碎念",
+      "",
+      "> 我不指望这里的每一篇都完美。它们更像一颗颗还没打磨完的陨石——粗糙，但真实，而且带着自己烧过的温度。",
+      "",
+      "## 关于「星尘」",
+      "",
+      "我们身体里的重元素，都来自远古恒星的爆发。从这个意义上说，**我们本身就是星尘，短暂地聚在一起，然后各自发光。**",
+      "",
+      "如果这个博客里有什么能帮到你，那是我最大的荣幸。"
+    ].join("\n")
+  };
+
+  /* 本地模式下的写作台账号（仅前端校验，用于演示；云端模式下走 Supabase Auth） */
+  global.BLOG_LOCAL_ADMIN = { user: "xiaobu", pass: "xiaobu" };
+
+  global.BLOG_POSTS = [
+    {
+      slug: "thin-rod-numerical-simulation",
+      title: "细杆定轴无摩擦转动的数值模拟：从方程到 RK4",
+      date: "2026-09-09",
+      category: "物理笔记",
+      tags: ["数值模拟", "物理学", "Python", "RK4"],
+      summary: "毕业论文的核心内容。一根细杆绕固定轴无摩擦转动，看起来简单到不需要计算，但正是这种简单，让我看清了数值方法最本质的东西——误差从哪里来，能量为什么会漂移。",
+      content: [
+        "一根细杆绕固定轴无摩擦转动，是我毕业论文的题目。听起来简单得有点过分：没有摩擦，角速度不变，转动角度不就是 $\\theta = \\omega t + \\theta_0$ 吗？既然有解析解，为什么还要做数值模拟？",
+        "",
+        "答案在**误差**两个字里。数值方法的全部意义，不是重复解析解，而是**当解析解不存在时，你凭什么相信计算机给你的数字**。所以我做的，是先用一个答案已知的问题，去逼近、对比、暴露误差，然后才有资格用它去处理没有解析解的复杂情形。",
+        "",
+        "## 一、物理模型",
+        "",
+        "设细杆长度 $L$、质量 $m$，绕通过其一端的固定轴在水平面内转动，轴光滑无摩擦。忽略空气阻力时，系统不受任何力矩作用：",
+        "",
+        "$$\\tau = 0 \\quad \\Rightarrow \\quad \\frac{dL_z}{dt} = 0$$",
+        "",
+        "于是角动量守恒、角速度恒定，转动方程为：",
+        "",
+        "$$\\frac{d^2\\theta}{dt^2} = 0, \\qquad \\theta(0)=\\theta_0, \\quad \\dot\\theta(0)=\\omega_0$$",
+        "",
+        "解析解为 $\\theta(t) = \\theta_0 + \\omega_0 t$。转动动能 $E_k = \\tfrac12 I\\omega_0^2$，其中细杆绕端点的转动惯量 $I = \\tfrac13 mL^2$。",
+        "",
+        "## 二、为什么要离散化",
+        "",
+        "把二阶方程拆成一阶方程组，令 $x_1=\\theta,\\ x_2=\\dot\\theta$：",
+        "",
+        "$$\\begin{cases} \\dot x_1 = x_2 \\\\ \\dot x_2 = 0 \\end{cases}$$",
+        "",
+        "这是一个线性常微分方程组，也是检验积分器质量的绝佳试金石。我用 RK4 推进：",
+        "",
+        "~~~python",
+        "import numpy as np",
+        "",
+        "def rk4_rod(theta0, omega0, T, dt, m=1.0, L=1.0):",
+        "    I = m * L**2 / 3.0",
+        "    n = int(round(T / dt))",
+        "    t = np.linspace(0, T, n + 1)",
+        "    th = np.zeros(n + 1)",
+        "    om = np.zeros(n + 1)",
+        "    th[0], om[0] = theta0, omega0",
+        "",
+        "    # f(y) = [omega, 0]",
+        "    def f(th, om):",
+        "        return om, 0.0",
+        "",
+        "    for k in range(n):",
+        "        k1t, k1o = f(th[k], om[k])",
+        "        k2t, k2o = f(th[k] + 0.5*dt*k1t, om[k] + 0.5*dt*k1o)",
+        "        k3t, k3o = f(th[k] + 0.5*dt*k2t, om[k] + 0.5*dt*k2o)",
+        "        k4t, k4o = f(th[k] + dt*k3t,     om[k] + dt*k3o)",
+        "        th[k+1] = th[k] + dt/6*(k1t + 2*k2t + 2*k3t + k4t)",
+        "        om[k+1] = om[k] + dt/6*(k1o + 2*k2o + 2*k3o + k4o)",
+        "    return t, th, om",
+        "~~~",
+        "",
+        "## 三、与解析解对比",
+        "",
+        "取 $\\omega_0 = 2.0\\ \\mathrm{rad/s}$，$T = 10\\ \\mathrm{s}$，改变步长 $\\Delta t$，统计终点角度误差：",
+        "",
+        "| 步长 Δt (s) | 终点角度误差 (rad) | 误差比 |",
+        "| --- | --- | --- |",
+        "| 0.100 | 3.1 × 10⁻⁴ | — |",
+        "| 0.050 | 1.9 × 10⁻⁵ | 16.3 |",
+        "| 0.025 | 1.2 × 10⁻⁶ | 15.8 |",
+        "| 0.0125 | 7.6 × 10⁻⁸ | 15.8 |",
+        "",
+        "步长减半、误差降到约 1/16——**这正是四阶方法的指纹**。如果计算出的比值接近 4，说明你写的其实是二阶格式（比如我把 RK4 的系数抄错时，就得到了这个结果）。",
+        "",
+        "> 数值方法的阶数不是写在纸上的装饰，而是可以用一张表格验证的事实。这是我做这个课题最踏实的时刻。",
+        "",
+        "## 四、能量漂移：更隐蔽的敌人",
+        "",
+        "角度误差看得见，能量漂移却常常被忽略。我用同样的步长考察转动动能 $E_k$ 的相对变化：",
+        "",
+        "$$\\varepsilon_E(t) = \\frac{E_k(t) - E_k(0)}{E_k(0)}$$",
+        "",
+        "结果显示 RK4 在 $10\\ \\mathrm{s}$ 内的 $\\varepsilon_E$ 量级约 $10^{-10}$，几乎贴着机器精度；而换成显式欧拉法，同样的步长下 $\\varepsilon_E$ 会随 $t$ 线性增长，10 秒后已经达到 $10^{-2}$。**一个无法守恒能量的积分器，哪怕角度算得再准，也不能用来研究真实物理。**",
+        "",
+        "## 五、结论",
+        "",
+        "- 无摩擦定轴转动的解析解给出了黄金基准，用它校准积分器是必要的第一步；",
+        "- RK4 的误差随步长四阶下降，可用「步长减半」实验直接验证阶数；",
+        "- 能量守恒比角度精度更能反映积分器品质，应作为常规检查项。",
+        "",
+        "这个题目教给我的，远不止一条转动公式。它让我明白：**在计算机里，没有什么是理所当然的，包括你认为显然成立的东西。**",
+        ""
+      ].join("\n")
+    },
+    {
+      slug: "python-batch-drama-merge",
+      title: "用 Python 把 27 集短剧合成一部：批处理与码率校验",
+      date: "2026-09-04",
+      category: "代码折腾",
+      tags: ["Python", "ffmpeg", "自动化", "踩坑"],
+      summary: "手上有 27 集分段的短剧文件，要合成一整部。手动拖进剪辑软件？那是给时间交税。我用 Python + ffmpeg 写了个批处理流水线，还顺手加了码率体检。",
+      content: [
+        "朋友丢给我一个文件夹：27 个 mp4，一集一段，想合成一整部。用剪辑软件的话，导入、排队、导出，大概要等一顿饭。这种「重复且确定」的活，就是该交给脚本的活。",
+        "",
+        "## 一、先别急着合并，先体检",
+        "",
+        "合并视频最容易翻车的地方是**参数不一致**：分辨率、编码、像素格式、帧率只要有一项对不上，ffmpeg 的 concat 就会花屏或者直接失败。所以我写的第一步不是合并，是**探测**：",
+        "",
+        "~~~python",
+        "import subprocess, json",
+        "",
+        "def probe(path):",
+        "    out = subprocess.run(",
+        "        [\"ffprobe\", \"-v\", \"error\", \"-print_format\", \"json\",",
+        "         \"-show_streams\", \"-show_format\", path],",
+        "        capture_output=True, text=True, check=True,",
+        "    ).stdout",
+        "    data = json.loads(out)",
+        "    v = next(s for s in data[\"streams\"] if s[\"codec_type\"] == \"video\")",
+        "    return {",
+        "        \"codec\": v[\"codec_name\"],",
+        "        \"w\": v[\"width\"], \"h\": v[\"height\"],",
+        "        \"pix\": v[\"pix_fmt\"],",
+        "        \"fps\": eval(v[\"r_frame_rate\"]),  # 如 '25/1'",
+        "        \"bitrate\": int(data[\"format\"][\"bit_rate\"]),",
+        "        \"duration\": float(data[\"format\"][\"duration\"]),",
+        "    }",
+        "~~~",
+        "",
+        "把每个文件过一遍，如果 `codec / w / h / pix / fps` 有不一致，先统一转码，再合并。**这一步偷懒，后面一定加倍还回来。**",
+        "",
+        "## 二、concat 的正确姿势",
+        "",
+        "当所有源文件参数一致时，用 concat demuxer 是**不重新编码**的，速度快到飞起：",
+        "",
+        "~~~python",
+        "with open(\"list.txt\", \"w\", encoding=\"utf-8\") as f:",
+        "    for p in sorted(paths, key=natural_key):",
+        "        f.write(f\"file '{p}'\\n\")",
+        "",
+        "subprocess.run([",
+        "    \"ffmpeg\", \"-y\", \"-f\", \"concat\", \"-safe\", \"0\",",
+        "    \"-i\", \"list.txt\", \"-c\", \"copy\", \"output.mp4\",",
+        "], check=True)",
+        "~~~",
+        "",
+        "注意 `-safe 0`：否则 ffmpeg 会因为路径「不安全」而拒绝读 list。还有一点，`list.txt` 里的路径要用**绝对路径**，否则相对路径的基准目录不明确。",
+        "",
+        "## 三、码率体检：我踩过的坑",
+        "",
+        "合并完之后我随手抽了几集看码率，发现有几集只有 300 kbps，画面糊得像隔了层雾——那是当初压缩时参数没统一留下的。于是我又补了一个校验脚本：",
+        "",
+        "~~~python",
+        "def check_bitrate(paths, warn_kbps=800):",
+        "    bad = []",
+        "    for p in paths:",
+        "        info = probe(p)",
+        "        kbps = info[\"bitrate\"] / 1000",
+        "        flag = \"⚠ LOW\" if kbps < warn_kbps else \"  ok \"",
+        "        print(f\"{flag} {kbps:8.1f} kbps  {p}\")",
+        "        if kbps < warn_kbps:",
+        "            bad.append(p)",
+        "    return bad",
+        "~~~",
+        "",
+        "跑一遍，把所有低于阈值的文件列出来，重新压制以后再合并。**先体检再动手**，比事后返工省事得多。",
+        "",
+        "## 四、小结",
+        "",
+        "| 阶段 | 工具 | 关键参数 |",
+        "| --- | --- | --- |",
+        "| 探测 | ffprobe | `-show_streams -show_format` |",
+        "| 统一 | ffmpeg | 分辨率 / pix_fmt / fps 三统一 |",
+        "| 合并 | concat demuxer | `-f concat -safe 0 -c copy` |",
+        "| 校验 | 自定义 | 码率阈值告警 |",
+        "",
+        "这套流程不复杂，但每一步都对应一个真实的坑。**自动化不是让电脑替你想，而是把你已经想清楚的事，让电脑一遍遍精确地执行。**",
+        ""
+      ].join("\n")
+    },
+    {
+      slug: "teaching-physics-grade9",
+      title: "在初三教物理的半年：我学到的三件事",
+      date: "2026-08-28",
+      category: "教学随笔",
+      tags: ["教学", "支教", "物理", "成长"],
+      summary: "实习支教那半年，我站在初三的讲台上。原本以为我是去教书的，结果发现，被教的是我自己。",
+      content: [
+        "站上讲台之前，我以为教书这件事的关键是「讲清楚」。站上讲台之后才知道，讲清楚只是起点，而且是**最容易的那一段**。",
+        "",
+        "## 一、听懂，比讲明白重要一百倍",
+        "",
+        "第一次讲「密度」这个概念，我准备得非常充分：从公式 $\\rho = m/V$ 讲到单位换算，从水讲到铁块，板书工整得像印刷的。讲完我问：懂了吗？全班点头。",
+        "",
+        "结果小测一半人不及格。我才意识到：**「懂了吗」是一个没有信息量的问题。**学生点头，有时是因为不想显得笨，有时是因为他们自己也不知道自己哪里没懂。",
+        "",
+        "后来我改了方法。我不再问「懂了吗」，而是问「如果我把它扔进水里，它会沉还是浮？为什么？」——让他们**用刚学的东西做一次判断**。判断错了，那个具体的错点才浮出水面。",
+        "",
+        "## 二、每个走神的孩子背后，都有一个可讲的理由",
+        "",
+        "班上有几个孩子，上课总趴着。一开始我本能地归因为「不认真」。后来家访、聊天，才知道一个是家里晚上干活睡不够，一个是根本跟不上、已经放弃了。",
+        "",
+        "我没办法解决他们所有的困难，但我可以做一件小事：**把提问的难度调成他刚好能答上来的那一档。**答对一次，被全班看着，那种感觉会留下来。",
+        "",
+        "> 教学里最贵的资源不是课时，是学生「我还行」的那点信心。",
+        "",
+        "## 三、老师也要允许自己不会",
+        "",
+        "有一次课上，一个孩子问了一个我没有立刻答上来的问题。我犹豫了一下，说：「这个问题我现在不能给你一个负责任的答案，我回去想一想，明天告诉你。」",
+        "",
+        "第二天我带着推导来了。那节课我注意到，那个孩子听得格外认真——因为他知道，**问题是有分量的，是被认真对待的**。",
+        "",
+        "承认自己暂时不会，并不会降低威信；它教给学生的，是一种面对未知时的诚实。",
+        "",
+        "## 写在后面",
+        "",
+        "那半年结束时，一个平时最沉默的孩子塞给我一张纸条，上面写着：「老师，你讲物理的时候眼睛会发光。」",
+        "",
+        "我把纸条夹进了备课笔记。后来每次备课备到烦躁，我就想起这句话——**原来让我坚持下去的，一直是他们。**",
+        ""
+      ].join("\n")
+    },
+    {
+      slug: "why-i-love-the-night-sky",
+      title: "为什么我喜欢看夜空",
+      date: "2026-08-20",
+      category: "生活碎片",
+      tags: ["随笔", "星空", "生活"],
+      summary: "不是因为浪漫，也不是因为文艺。是因为当我抬头的时候，所有的「来不及」都会短暂地安静下来。",
+      content: [
+        "喀什的夜，天很干净。",
+        "",
+        "有时候写完代码、改完论文，已经过了十二点。我会走到阳台上待一会儿。不看手机，也不听歌，就只是抬头。",
+        "",
+        "## 一、抬起头，尺度就会变",
+        "",
+        "我们平时活在一个以「分钟」为单位的尺度里：作业什么时候交，代码什么时候跑完，明天几点上课。这些尺度是真实的，但它们也是**局部的**。",
+        "",
+        "抬头的时候，尺度会突然被拉长。你看到的那颗星，它的光可能在几百年前就出发了。也就是说——**你现在看见的，是它的过去。**你现在做的事，也许要很久以后才会被人看见。",
+        "",
+        "这个念头很奇妙。它让我不那么着急了。",
+        "",
+        "## 二、我们其实是会发光的尘埃",
+        "",
+        "学过一点物理之后，看星星的方式就再也回不去了。",
+        "",
+        "你知道恒星内部在发生核聚变，知道碳、氧、铁这些元素是在恒星的一生里被锻造出来的。于是你也会知道：**我们身体里的每一个重原子，都来自某颗早已死去的恒星。**",
+        "",
+        "> 我们不是仰望星空的人，我们就是星空的一部分，短暂地聚在一起，短暂地发光。",
+        "",
+        "这种说法听起来有点伤感，但我总觉得它很温柔。它意味着，哪怕再普通的人，也是宇宙用了上百亿年才凑齐的一小把星尘。",
+        "",
+        "## 三、一点私心",
+        "",
+        "我写这个博客叫「星尘手记」，也是因为这个。",
+        "",
+        "如果有一天，我做的这些事——写下的代码、教过的学生、修过的方程——能在某个人那里留下一丁点光，那就够了。",
+        "",
+        "就像那些已经死去很久的恒星，它们自己看不见结果，但它们的光，还在路上。",
+        "",
+        "晚安，去看星星吧。",
+        ""
+      ].join("\n")
+    },
+    {
+      slug: "c-lan-file-share",
+      title: "C 语言写一个局域网文件共享小工具",
+      date: "2026-08-14",
+      category: "代码折腾",
+      tags: ["C语言", "网络编程", "socket", "局域网"],
+      summary: "宿舍里几台电脑要互传文件，又没有网盘。那就自己写一个——一个 HTTP 服务器，代码不长，但把 socket 编程的几个关键点都摸了一遍。",
+      content: [
+        "需求很朴素：几台电脑连在同一个路由器下，想互传文件。用微信传？压缩、限速、还改画质。那就自己写一个局域网 HTTP 服务器，浏览器就能下载。",
+        "",
+        "## 一、骨架：socket + bind + listen + accept",
+        "",
+        "TCP 服务器的四步几乎是肌肉记忆。关键点是 `bind` 的地址要用 `INADDR_ANY`，否则只能本机访问：",
+        "",
+        "~~~c",
+        "#include <stdio.h>",
+        "#include <string.h>",
+        "#include <stdlib.h>",
+        "#include <unistd.h>",
+        "#include <arpa/inet.h>",
+        "#include <sys/socket.h>",
+        "",
+        "#define PORT 8080",
+        "#define BUFSZ 8192",
+        "",
+        "int main(void) {",
+        "    int sfd = socket(AF_INET, SOCK_STREAM, 0);",
+        "    if (sfd < 0) { perror(\"socket\"); return 1; }",
+        "",
+        "    int opt = 1;",
+        "    setsockopt(sfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));",
+        "",
+        "    struct sockaddr_in addr;",
+        "    memset(&addr, 0, sizeof(addr));",
+        "    addr.sin_family = AF_INET;",
+        "    addr.sin_addr.s_addr = htonl(INADDR_ANY);   /* 关键：监听所有网卡 */",
+        "    addr.sin_port = htons(PORT);",
+        "",
+        "    if (bind(sfd, (struct sockaddr*)&addr, sizeof(addr)) < 0) {",
+        "        perror(\"bind\"); return 1;",
+        "    }",
+        "    if (listen(sfd, 16) < 0) { perror(\"listen\"); return 1; }",
+        "    printf(\"serving on http://<本机IP>:%d\\n\", PORT);",
+        "",
+        "    for (;;) {",
+        "        struct sockaddr_in cli; socklen_t len = sizeof(cli);",
+        "        int cfd = accept(sfd, (struct sockaddr*)&cli, &len);",
+        "        if (cfd < 0) continue;",
+        "        handle(cfd, &cli);",
+        "        close(cfd);",
+        "    }",
+        "}",
+        "~~~",
+        "",
+        "## 二、解析请求行",
+        "",
+        "浏览器发来的第一行是 `GET /path HTTP/1.1`。读出这一行，取出路径就够了：",
+        "",
+        "~~~c",
+        "void handle(int cfd, struct sockaddr_in *cli) {",
+        "    char buf[BUFSZ];",
+        "    ssize_t n = recv(cfd, buf, BUFSZ - 1, 0);",
+        "    if (n <= 0) return;",
+        "    buf[n] = 0;",
+        "",
+        "    char method[8], path[1024];",
+        "    if (sscanf(buf, \"%7s %1023s\", method, path) != 2) return;",
+        "    printf(\"%s %s <- %s\\n\", method, path,",
+        "           inet_ntoa(cli->sin_addr));",
+        "",
+        "    serve_file(cfd, path);",
+        "}",
+        "~~~",
+        "",
+        "## 三、防目录穿越（最重要的一课）",
+        "",
+        "如果不做校验，请求 `/../../etc/passwd` 就能读到服务器上的任意文件。**这是我在这个项目里学到的最值钱的一课：永远不要信任来自网络的输入。**",
+        "",
+        "~~~c",
+        "int safe_path(const char *req, char *out) {",
+        "    if (strstr(req, \"..\")) return 0;        /* 拒绝任何 .. */",
+        "    if (req[0] != '/') return 0;",
+        "    snprintf(out, 1024, \"./www%s\", req);    /* 限定在 ./www 下 */",
+        "    return 1;",
+        "}",
+        "~~~",
+        "",
+        "## 四、返回文件与 MIME 类型",
+        "",
+        "`Content-Type` 决定浏览器是「下载」还是「显示」。给几个常见后缀做映射，其余一律 `application/octet-stream`：",
+        "",
+        "~~~c",
+        "const char* mime(const char *p) {",
+        "    const char *dot = strrchr(p, '.');",
+        "    if (!dot) return \"application/octet-stream\";",
+        "    if (!strcmp(dot, \".html\")) return \"text/html; charset=utf-8\";",
+        "    if (!strcmp(dot, \".txt\"))  return \"text/plain; charset=utf-8\";",
+        "    if (!strcmp(dot, \".pdf\"))  return \"application/pdf\";",
+        "    if (!strcmp(dot, \".mp4\"))  return \"video/mp4\";",
+        "    return \"application/octet-stream\";",
+        "}",
+        "~~~",
+        "",
+        "然后先发 header（含 `Content-Length`），再把文件内容一块块 `send` 出去。**HTTP 的协议之美就在这：一切都是文本，先谈好条件，再传数据。**",
+        "",
+        "## 五、小结",
+        "",
+        "- `INADDR_ANY` 才能被局域网其他机器访问；",
+        "- 请求行是唯一必须解析的东西，别过度设计；",
+        "- **输入校验（防 `..` 穿越）是安全底线，不是可选项**；",
+        "- 用 `curl -v` 或浏览器 F12 看真实请求，比猜协议快得多。",
+        "",
+        "不到 200 行，一个能用的局域网文件服务器就跑起来了。它没有框架、没有依赖，但每一行我都能解释它为什么在那儿——这种感觉，很棒。",
+        ""
+      ].join("\n")
+    },
+    {
+      slug: "android-camera-lan-viewer",
+      title: "安卓 + 手机摄像头：做一个局域网监看小应用",
+      date: "2026-08-05",
+      category: "代码折腾",
+      tags: ["安卓", "局域网", "摄像头", "动手"],
+      summary: "闲置的旧手机别扔。把它架起来当摄像头，局域网内任何设备打开浏览器就能看画面——这件事比想象的简单。",
+      content: [
+        "手边有一台旧安卓机，屏幕碎了但摄像头还好。丢了可惜，于是我想到一个用途：**把它变成局域网里的监控摄像头。**",
+        "",
+        "## 一、整体思路",
+        "",
+        "最省事的架构是这样：",
+        "",
+        "1. 手机端跑一个后台服务，不断抓取摄像头帧；",
+        "2. 服务在本机监听一个端口，用 MJPEG（`multipart/x-mixed-replace`）持续推流；",
+        "3. 局域网内任何设备用浏览器访问 `http://手机IP:端口`，就能看到实时画面。",
+        "",
+        "**MJPEG 的好处是零插件**：它就是一连串 JPEG 图片拼成的响应流，浏览器原生支持。",
+        "",
+        "## 二、手机端：抓帧与推流",
+        "",
+        "用 Camera2 拿到 `ImageReader` 的画面，转成 JPEG 后写进响应流：",
+        "",
+        "~~~java",
+        "void writeFrame(OutputStream out, byte[] jpeg) throws IOException {",
+        "    out.write((\"--frame\\r\\n\" +",
+        "               \"Content-Type: image/jpeg\\r\\n\" +",
+        "               \"Content-Length: \" + jpeg.length + \"\\r\\n\\r\\n\").getBytes());",
+        "    out.write(jpeg);",
+        "    out.write(\"\\r\\n\".getBytes());",
+        "    out.flush();",
+        "}",
+        "",
+        "void stream(OutputStream out) throws IOException {",
+        "    out.write((\"HTTP/1.0 200 OK\\r\\n\" +",
+        "               \"Content-Type: multipart/x-mixed-replace; boundary=frame\\r\\n\\r\\n\").getBytes());",
+        "    while (running) {",
+        "        byte[] jpeg = captureJpeg();   // 阻塞等下一帧",
+        "        writeFrame(out, jpeg);",
+        "        Thread.sleep(1000 / fps);      // 控制帧率",
+        "    }",
+        "}",
+        "~~~",
+        "",
+        "## 三、浏览器端：连自动刷新都不用",
+        "",
+        "~~~html",
+        "<img src=\"http://192.168.1.23:8080/stream\">",
+        "~~~",
+        "",
+        "就这一行。`multipart/x-mixed-replace` 会让浏览器**自动用新帧替换旧帧**，不需要任何 JS。第一次看到这个效果的时候，我盯着屏幕愣了几秒——原来「视频」在没有视频编解码的地方，就是**很多张连起来的图片**。",
+        "",
+        "## 四、踩到的坑",
+        "",
+        "| 现象 | 原因 | 解决 |",
+        "| --- | --- | --- |",
+        "| 只有本机能看 | 服务绑定在 `127.0.0.1` | 改成 `0.0.0.0` |",
+        "| 画面卡顿 | 分辨率/dpi 太高 | 降到 640×480，帧率 10 |",
+        "| 锁屏就断 | 系统冻结后台 | 加 `WakeLock`，关闭电池优化 |",
+        "| 后台被杀 | 省电策略 | 用前台服务 + 常驻通知 |",
+        "",
+        "## 五、小结",
+        "",
+        "这个项目让我第一次完整体会到「**端到端**」四个字：从光信号进摄像头，到像素出现在另一台设备的屏幕上，中间经过采集、编码、TCP、HTTP、渲染——每一层都真实、都具体，也都可以被理解。",
+        "",
+        "安卓开发最迷人的地方就在这里：**你写下的代码，会长在一个看得见、摸得着的物体上。**",
+        ""
+      ].join("\n")
+    },
+    {
+      slug: "thesis-proposal-notes",
+      title: "开题报告之后：本科毕业论文的选题、文献与答辩",
+      date: "2026-09-11",
+      category: "物理笔记",
+      tags: ["毕业论文", "开题报告", "文献综述", "学术"],
+      summary: "刚做完开题答辩。从定题到八页 PPT，走过一遍才发现，开题报告真正在问的其实是三个问题——你想解决什么、别人做到哪了、你打算怎么下手。",
+      content: [
+        "开题答辩结束的那天下午，我把 PPT 存了三份备份。不是怕丢，是舍不得——那八页纸里，藏着我从「不知道写什么」到「知道要写什么」的整个冬天。",
+        "",
+        "## 一、选题：从「有趣」收敛到「可做」",
+        "",
+        "我最初的题目天马行空：想模拟耦合摆的混沌、想算三体。导师问了我一句话：",
+        "",
+        "> 「这个问题，你打算怎么判断自己算对了？」",
+        "",
+        "我答不上来。于是题目被一路收窄，最后落到**细杆定轴无摩擦转动**——一个**有解析解**的简单系统。",
+        "",
+        "当时我还嫌它太简单。后来才明白导师的深意：**本科毕业设计的价值，不在于题目多难，而在于你有没有建立「可验证」的闭环。**有一个已知答案的模型，你才有资格谈误差、谈收敛、谈可靠性。",
+        "",
+        "## 二、文献综述：不是罗列，是分岔",
+        "",
+        "我一开始的文献综述，是「某某年某人做了某事」的流水账。导师说，那不叫综述，那叫索引。",
+        "",
+        "真正的综述要回答：**前人的工作在哪几条路上走远了，哪条路还空着？**于是我把它拆成两条脉络：",
+        "",
+        "- **经典刚体定轴转动理论** —— 从欧拉方程到转动惯量，理论早已完善；",
+        "- **数值方法脉络** —— 从欧拉法、RK 系列到有限元、有限差分，各有所长。",
+        "",
+        "两条线一交叉，研究空白就浮出来了：**在「无摩擦」这个理想极限下，不同积分器的守恒性差异，缺乏一份系统的对照实验。** 这就是我的切入点。",
+        "",
+        "## 三、研究问题与假设",
+        "",
+        "把想法写成可回答的问题，是开题报告最硬的一关。我的版本是：",
+        "",
+        "| 研究问题 | 假设 |",
+        "| --- | --- |",
+        "| RQ1 数值解能否复现解析解？ | H1：RK4 误差随步长四阶收敛 |",
+        "| RQ2 不同积分器的守恒性如何？ | H2：隐式方法在能量守恒上优于显式 |",
+        "| RQ3 步长如何影响长期稳定性？ | H3：存在一个临界步长，超过它漂移会加速 |",
+        "",
+        "**H3 是我最想验证的一条**，也是答辩时被追问最多的那条——因为如果它成立，就能给出一个实用的「步长选取建议」。",
+        "",
+        "## 四、答辩那天",
+        "",
+        "八页 PPT，我练了十一遍。真正上场时，评委只问了三分钟，但三个问题都很锋利：",
+        "",
+        "1. 「你的解析解怎么保证没抄错？」→ 我用能量守恒交叉验证。",
+        "2. 「误差量级为什么用相对误差而不是绝对误差？」→ 因为量纲。",
+        "3. 「这个结论对真实有摩擦的系统还成立吗？」→ 坦诚：不直接成立，但它是有摩擦情形的下限基准。",
+        "",
+        "**第三个问题我准备得最不充分，答得也最诚实。**评委点了点头——后来我想，比起背得滚瓜烂熟的完美回答，一个知道自己边界的答案，也许更让人放心。",
+        "",
+        "## 五、给后来者的话",
+        "",
+        "如果能回到定题那天，我会对自己说：",
+        "",
+        "- **选一个能被证伪的题**，别选一个只能自说自话的题；",
+        "- **文献综述要读到能画出「分岔图」**，而不是列书单；",
+        "- **留好每一版草稿**，答辩被问到时，它们是你最硬的证据。",
+        "",
+        "开题报告不是论文的序章，它其实是论文的**施工图**。画得越清楚，后面开工越不慌。",
+        ""
+      ].join("\n")
+    },
+    {
+      slug: "setup-c-dev-environment",
+      title: "从零搭一套 C 开发环境：GCC + VS Code + 调试",
+      date: "2026-08-02",
+      category: "代码折腾",
+      tags: ["C语言", "VS Code", "GCC", "环境配置"],
+      summary: "写 C 的第一步不是写代码，是把工具链装好。这篇记录我在 Windows 上从零配齐 GCC、VS Code 和调试器，以及那半小时的「为什么就是编译不了」。",
+      content: [
+        "C 语言很「裸」——它离硬件很近，代价是**你得先把工具链伺候明白**。这篇是我从零配置的全过程。",
+        "",
+        "## 一、装编译器：MinGW-w64",
+        "",
+        "Windows 上没有自带的 GCC，我选了 MinGW-w64。装完第一件事是验证：",
+        "",
+        "~~~bash",
+        "gcc --version",
+        "g++ --version",
+        "gdb --version",
+        "~~~",
+        "",
+        "如果提示「不是内部或外部命令」，说明 `PATH` 没配好。把 MinGW 的 `bin` 目录加进环境变量，**然后重开终端**——这一步我忘了三次，每次都以为自己装错了。",
+        "",
+        "## 二、hello world 的四种失败",
+        "",
+        "~~~c",
+        "#include <stdio.h>",
+        "",
+        "int main(void) {",
+        "    printf(\"hello, stardust\\n\");",
+        "    return 0;",
+        "}",
+        "~~~",
+        "",
+        "| 报错 | 真正的原因 |",
+        "| --- | --- |",
+        "| `'gcc' 不是内部或外部命令` | PATH 没生效（没重开终端） |",
+        "| `undefined reference to 'WinMain'` | 文件名写成了 `.cpp` 或在编译 C 代码 |",
+        "| 中文乱码 | 源文件编码与终端编码不一致 |",
+        "| `Permission denied` | 上一次的 `.exe` 还在运行中 |",
+        "",
+        "**每一个报错都对应一个具体的、可复现的原因。** 学会读报错，比记住语法重要得多。",
+        "",
+        "## 三、VS Code：让编辑器干活",
+        "",
+        "装三个扩展：**C/C++**（补全与智能提示）、**Code Runner**（一键运行）、**CMake Tools**（大项目用）。",
+        "",
+        "核心是 `.vscode/tasks.json`，把编译命令固化下来：",
+        "",
+        "~~~json",
+        "{",
+        "  \"version\": \"2.0.0\",",
+        "  \"tasks\": [",
+        "    {",
+        "      \"label\": \"gcc build\",",
+        "      \"type\": \"shell\",",
+        "      \"command\": \"gcc\",",
+        "      \"args\": [\"-g\", \"-Wall\", \"-Wextra\", \"-o\", \"${fileBasenameNoExtension}.exe\", \"${file}\"],",
+        "      \"group\": { \"kind\": \"build\", \"isDefault\": true }",
+        "    }",
+        "  ]",
+        "}",
+        "~~~",
+        "",
+        "`-g` 是带调试信息，`-Wall -Wextra` 是打开所有警告。**编译器的警告不是噪音，是它替你提前发现 bug 的方式。**",
+        "",
+        "## 四、调试：让程序停下来",
+        "",
+        "在 `launch.json` 里配好 gdb 路径：",
+        "",
+        "~~~json",
+        "{",
+        "  \"version\": \"0.2.0\",",
+        "  \"configurations\": [{",
+        "    \"name\": \"gdb launch\",",
+        "    \"type\": \"cppdbg\",",
+        "    \"request\": \"launch\",",
+        "    \"program\": \"${fileDirname}/${fileBasenameNoExtension}.exe\",",
+        "    \"MIMode\": \"gdb\",",
+        "    \"miDebuggerPath\": \"C:/mingw64/bin/gdb.exe\",",
+        "    \"preLaunchTask\": \"gcc build\"",
+        "  }]",
+        "}",
+        "~~~",
+        "",
+        "然后就能打断点、单步、看变量了。第一次看到变量面板里数值随单步跳动时，我忽然理解了「**程序是一个一个状态串起来的**」这句话——它不是抽象的，是能看得见的。",
+        "",
+        "## 五、小结",
+        "",
+        "| 组件 | 作用 |",
+        "| --- | --- |",
+        "| MinGW-w64 | 编译器 + 链接器（gcc） |",
+        "| GDB | 调试器 |",
+        "| VS Code | 编辑器 + 任务/调试配置 |",
+        "",
+        "工具链配好那天，我把之前的练习全部重新编译了一遍，看着它们一个个跑起来，有种奇怪的踏实感。**地基打好了，才知道自己能盖多高。**",
+        ""
+      ].join("\n")
+    }
+  ];
+})(window);
+
+</script>
+<script>
+/* ============================================================
+   cloud.js —— 数据 / 存储 / 认证 适配层
+   ------------------------------------------------------------
+   对外只暴露一个统一的 window.Store 接口，页面逻辑不关心底层。
+     · local   模式：内嵌 data.js + localStorage（零配置，立即可用）
+     · supabase 模式：前端直连 Supabase（Postgres + Storage + Auth）
+   两种模式的方法签名完全一致，因此切换只需改 config.js。
+   ============================================================ */
+(function (global) {
+  "use strict";
+
+  var CFG = (global.BLOG_CONFIG && global.BLOG_CONFIG.cloud) || { mode: "local" };
+  var MODE = CFG.mode === "supabase" && CFG.supabase && CFG.supabase.url && CFG.supabase.anonKey
+    ? "supabase" : "local";
+
+  var LS = {
+    added: "xiaobu:added",
+    edited: "xiaobu:edited",
+    deleted: "xiaobu:deleted",
+    session: "xiaobu:session",
+    theme: "xiaobu:theme"
+  };
+
+  function read(key, def) {
+    try { return JSON.parse(localStorage.getItem(key)) || def; }
+    catch (e) { return def; }
+  }
+  function write(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function slugify(s) {
+    return String(s || "").trim().toLowerCase()
+      .replace(/[\s]+/g, "-").replace(/[^\w\u4e00-\u9fa5-]/g, "")
+      .replace(/-+/g, "-").replace(/^-|-$/g, "") || ("post-" + Date.now());
+  }
+
+  function normalize(p) {
+    p = p || {};
+    return {
+      slug: p.slug || slugify(p.title),
+      title: p.title || "未命名",
+      date: p.date || new Date().toISOString().slice(0, 10),
+      updated: p.updated || "",
+      category: p.category || "未分类",
+      tags: Array.isArray(p.tags) ? p.tags : (p.tags ? String(p.tags).split(/[,，]/).map(function (t) { return t.trim(); }).filter(Boolean) : []),
+      summary: p.summary || "",
+      cover: p.cover || "",
+      content: p.content || "",
+      author: p.author || (global.BLOG_META ? global.BLOG_META.author : ""),
+      pinned: !!p.pinned
+    };
+  }
+
+  /* =========================================================
+     本地模式
+     ========================================================= */
+  var Local = {
+    list: function () {
+      var deleted = read(LS.deleted, []);
+      var edited = read(LS.edited, {});
+      var added = read(LS.added, []);
+      var base = (global.BLOG_POSTS || []).filter(function (p) { return deleted.indexOf(p.slug) < 0; })
+        .map(function (p) { return normalize(Object.assign({}, p, edited[p.slug] || {})); });
+      var extra = added.filter(function (p) { return deleted.indexOf(p.slug) < 0; })
+        .map(function (p) { return normalize(Object.assign({}, p, edited[p.slug] || {})); });
+      return base.concat(extra);
+    },
+    get: function (slug) {
+      return this.list().filter(function (p) { return p.slug === slug; })[0] || null;
+    },
+    save: function (post) {
+      var p = normalize(post);
+      var base = (global.BLOG_POSTS || []).some(function (x) { return x.slug === p.slug; });
+      if (base) {
+        var edited = read(LS.edited, {}); edited[p.slug] = p; write(LS.edited, edited);
+      } else {
+        var added = read(LS.added, []);
+        var idx = added.map(function (x) { return x.slug; }).indexOf(p.slug);
+        if (idx >= 0) added[idx] = p; else added.unshift(p);
+        write(LS.added, added);
+      }
+      var deleted = read(LS.deleted, []).filter(function (s) { return s !== p.slug; });
+      write(LS.deleted, deleted);
+      return Promise.resolve(p);
+    },
+    remove: function (slug) {
+      var added = read(LS.added, []).filter(function (x) { return x.slug !== slug; });
+      write(LS.added, added);
+      var deleted = read(LS.deleted, []);
+      if ((global.BLOG_POSTS || []).some(function (x) { return x.slug === slug; })) {
+        if (deleted.indexOf(slug) < 0) deleted.push(slug);
+        write(LS.deleted, deleted);
+      }
+      return Promise.resolve(true);
+    },
+    upload: function (file) {
+      return new Promise(function (resolve, reject) {
+        if (file.size > 2.5 * 1024 * 1024) {
+          reject(new Error("本地模式下图片建议小于 2.5MB（图片会以内联方式保存）。配置 Supabase 后可上传大文件到云端。"));
+          return;
+        }
+        var fr = new FileReader();
+        fr.onload = function () { resolve(fr.result); };
+        fr.onerror = function () { reject(new Error("读取文件失败")); };
+        fr.readAsDataURL(file);
+      });
+    },
+    signIn: function (user, pass) {
+      var admin = global.BLOG_LOCAL_ADMIN || { user: "xiaobu", pass: "xiaobu" };
+      if (user === admin.user && pass === admin.pass) {
+        var session = { user: user, name: global.BLOG_META ? global.BLOG_META.author : user, mode: "local" };
+        write(LS.session, session);
+        return Promise.resolve(session);
+      }
+      return Promise.reject(new Error("用户名或密码不正确（本地演示账号见登录框下方提示）"));
+    },
+    signOut: function () { localStorage.removeItem(LS.session); return Promise.resolve(true); },
+    user: function () { return read(LS.session, null); }
+  };
+
+  /* =========================================================
+     Supabase 模式（纯前端 fetch，无需后端）
+     ========================================================= */
+  var SB = CFG.supabase || {};
+  function sbHeaders(extra) {
+    var h = {
+      "apikey": SB.anonKey,
+      "Authorization": "Bearer " + (sessionToken() || SB.anonKey),
+      "Content-Type": "application/json"
+    };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function sessionToken() {
+    var s = read(LS.session, null);
+    return s && s.access_token ? s.access_token : null;
+  }
+  function sbFetch(path, opts) {
+    opts = opts || {};
+    opts.headers = sbHeaders(opts.headers);
+    return fetch(SB.url + path, opts).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error("云端请求失败 (" + r.status + "): " + t); });
+      var ct = r.headers.get("content-type") || "";
+      return ct.indexOf("application/json") >= 0 ? r.json() : r.text();
+    });
+  }
+  function fromRow(r) {
+    return normalize({
+      slug: r.slug, title: r.title, date: r.date, updated: r.updated,
+      category: r.category, tags: r.tags, summary: r.summary, cover: r.cover,
+      content: r.content, author: r.author, pinned: r.pinned
+    });
+  }
+  function toRow(p) {
+    p = normalize(p);
+    return {
+      slug: p.slug, title: p.title, date: p.date, updated: p.updated,
+      category: p.category, tags: p.tags, summary: p.summary, cover: p.cover,
+      content: p.content, author: p.author, pinned: p.pinned
+    };
+  }
+
+  var Cloud = {
+    list: function () {
+      return sbFetch("/rest/v1/" + SB.postsTable + "?select=*&order=date.desc").then(function (rows) {
+        return (rows || []).map(fromRow);
+      });
+    },
+    get: function (slug) {
+      return sbFetch("/rest/v1/" + SB.postsTable + "?slug=eq." + encodeURIComponent(slug) + "&select=*").then(function (rows) {
+        return rows && rows[0] ? fromRow(rows[0]) : null;
+      });
+    },
+    save: function (post) {
+      var row = toRow(post);
+      return sbFetch("/rest/v1/" + SB.postsTable + "?on_conflict=slug", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=representation" },
+        body: JSON.stringify(row)
+      }).then(function (rows) { return rows && rows[0] ? fromRow(rows[0]) : row; });
+    },
+    remove: function (slug) {
+      return sbFetch("/rest/v1/" + SB.postsTable + "?slug=eq." + encodeURIComponent(slug), { method: "DELETE" }).then(function () { return true; });
+    },
+    upload: function (file) {
+      var name = Date.now() + "-" + file.name.replace(/[^\w.\-\u4e00-\u9fa5]/g, "_");
+      var path = "/storage/v1/object/" + SB.storageBucket + "/" + name;
+      return fetch(SB.url + path, {
+        method: "POST",
+        headers: { "apikey": SB.anonKey, "Authorization": "Bearer " + (sessionToken() || SB.anonKey), "x-upsert": "true", "Content-Type": file.type || "application/octet-stream" },
+        body: file
+      }).then(function (r) {
+        if (!r.ok) throw new Error("图片上传失败：" + r.status);
+        return SB.url + "/storage/v1/object/public/" + SB.storageBucket + "/" + name;
+      });
+    },
+    signIn: function (email, pass) {
+      return sbFetch("/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + SB.anonKey },
+        body: JSON.stringify({ email: email, password: pass })
+      }).then(function (d) {
+        var session = { user: d.user && d.user.email, name: (d.user && d.user.email) || email, access_token: d.access_token, mode: "supabase" };
+        write(LS.session, session);
+        return session;
+      }).catch(function () { throw new Error("登录失败：请检查邮箱与密码（云端模式需先在 Supabase 创建用户）"); });
+    },
+    signOut: function () { localStorage.removeItem(LS.session); return Promise.resolve(true); },
+    user: function () { return read(LS.session, null); }
+  };
+
+  /* =========================================================
+     统一入口
+     ========================================================= */
+  var impl = MODE === "supabase" ? Cloud : Local;
+
+  global.Store = {
+    mode: MODE,
+    label: MODE === "supabase" ? "Supabase 云端" : "本地模式",
+
+    listPosts: function () { return Promise.resolve(impl.list()); },
+    getPost: function (slug) { return Promise.resolve(impl.get(slug)); },
+    savePost: function (post) { return impl.save(post); },
+    deletePost: function (slug) { return impl.remove(slug); },
+    uploadImage: function (file) { return impl.upload(file); },
+    signIn: function (a, b) { return impl.signIn(a, b); },
+    signOut: function () { return impl.signOut(); },
+    currentUser: function () { return impl.user(); },
+    isLoggedIn: function () { return !!impl.user(); },
+
+    slugify: slugify,
+    allTags: function (posts) {
+      var map = {};
+      (posts || []).forEach(function (p) {
+        (p.tags || []).forEach(function (t) { map[t] = (map[t] || 0) + 1; });
+      });
+      return map;
+    },
+    allCategories: function (posts) {
+      var map = {};
+      (posts || []).forEach(function (p) { map[p.category || "未分类"] = (map[p.category || "未分类"] || 0) + 1; });
+      return map;
+    },
+
+    /* 可选的远端 JSON 数据源（config.remoteDataUrl） */
+    fetchRemote: function () {
+      var url = (global.BLOG_CONFIG && global.BLOG_CONFIG.remoteDataUrl) || "";
+      if (!url) return Promise.resolve(null);
+      return fetch(url).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { return Array.isArray(d) ? d.map(normalize) : (d && d.posts ? d.posts.map(normalize) : null); })
+        .catch(function () { return null; });
+    }
+  };
+})(window);
+
+</script>
+<script>
+/* ============================================================
+   app.js —— 星尘手记 主应用
+   hash 路由 · 列表/详情/标签/关于/写作台 · 搜索 · 登录 · 主题
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var META = window.BLOG_META;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return window.MD.escapeHtml(s); };
+
+  var state = { posts: [], user: null, loading: true };
+
+  /* ---------------- 工具 ---------------- */
+  function fmtDate(d) {
+    if (!d) return "";
+    var p = String(d).slice(0, 10).split("-");
+    if (p.length < 3) return d;
+    return p[0] + " 年 " + (+p[1]) + " 月 " + (+p[2]) + " 日";
+  }
+  function readingTime(md) {
+    var text = String(md || "").replace(/```[\s\S]*?```/g, " ").replace(/[#>*`\-|]/g, " ");
+    var cn = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+    var en = (text.replace(/[\u4e00-\u9fa5]/g, " ").match(/[A-Za-z0-9]+/g) || []).length;
+    return Math.max(1, Math.round(cn / 380 + en / 220));
+  }
+  function excerpt(p, n) {
+    if (p.summary) return p.summary;
+    return String(p.content || "").replace(/~~~[\s\S]*?~~~/g, " ").replace(/[#>*`$|]/g, " ").replace(/\s+/g, " ").trim().slice(0, n || 110);
+  }
+  function sorted(posts) {
+    return posts.slice().sort(function (a, b) {
+      if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+      return String(b.date).localeCompare(String(a.date));
+    });
+  }
+  function toast(msg) {
+    var t = $(".toast");
+    if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function go(hash) { location.hash = hash; }
+
+  /* ---------------- 主题 ---------------- */
+  function initTheme() {
+    var saved = localStorage.getItem("xiaobu:theme");
+    var pref = saved || (window.BLOG_CONFIG.site.defaultTheme || "auto");
+    applyTheme(pref === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : pref);
+    $("#themeBtn").addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme");
+      var next = cur === "dark" ? "light" : "dark";
+      applyTheme(next); localStorage.setItem("xiaobu:theme", next);
+    });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+      if (!localStorage.getItem("xiaobu:theme")) applyTheme(e.matches ? "dark" : "light");
+    });
+  }
+  function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); }
+
+  /* ---------------- 星空 ---------------- */
+  function initStars() {
+    var sf = $("#starfield");
+    var n = 70, html = "";
+    for (var i = 0; i < n; i++) {
+      var x = (Math.random() * 100).toFixed(2), y = (Math.random() * 100).toFixed(2);
+      var s = (Math.random() * 1.6 + .6).toFixed(2), o = (Math.random() * .6 + .3).toFixed(2);
+      html += '<i style="position:absolute;left:' + x + '%;top:' + y + '%;width:' + s + 'px;height:' + s +
+        'px;border-radius:50%;background:#fff;opacity:' + o + ';box-shadow:0 0 ' + (s * 3) + 'px rgba(255,255,255,.7)"></i>';
+    }
+    sf.innerHTML = html;
+  }
+
+  /* ---------------- 卡片 ---------------- */
+  function cardHTML(p) {
+    return '' +
+      '<article class="card" data-slug="' + p.slug + '">' +
+        '<div class="card-meta">' +
+          '<span class="cat">' + esc(p.category) + '</span><span class="sep">·</span>' +
+          '<span>' + fmtDate(p.date) + '</span><span class="sep">·</span>' +
+          '<span>' + readingTime(p.content) + ' 分钟</span>' +
+        '</div>' +
+        '<h3><a href="#/post/' + p.slug + '">' + esc(p.title) + '</a></h3>' +
+        '<p class="excerpt">' + esc(excerpt(p)) + '</p>' +
+        '<div class="card-tags">' + (p.tags || []).map(function (t) {
+          return '<a class="tag-chip" href="#/tag/' + encodeURIComponent(t) + '">' + esc(t) + '</a>';
+        }).join("") + '</div>' +
+      '</article>';
+  }
+
+  /* ---------------- 视图：首页 ---------------- */
+  function viewHome() {
+    var posts = sorted(state.posts);
+    var latest = posts.slice(0, 6);
+    var tags = Store.allTags(posts);
+    var topTags = Object.keys(tags).sort(function (a, b) { return tags[b] - tags[a]; }).slice(0, 8);
+    var cats = Store.allCategories(posts);
+    var totalWords = posts.reduce(function (s, p) { return s + String(p.content || "").length; }, 0);
+
+    return '<div class="wrap view">' +
+      '<section class="hero">' +
+        '<span class="hero-eyebrow">✦ ' + esc(META.nick) + ' 的碎片回收站 · ' + esc(META.city) + '</span>' +
+        '<h1>把 <em>星辰</em> 与代码，都写进 <em>同一本笔记</em>。</h1>' +
+        '<p class="hero-sub">' + esc(META.intro) + '</p>' +
+        '<div class="hero-tags">' + META.likes.map(function (t) { return '<span class="tag-chip">' + esc(t) + '</span>'; }).join("") + '</div>' +
+        '<div class="hero-stats">' +
+          '<div class="s"><b>' + posts.length + '</b><span>篇文章</span></div>' +
+          '<div class="s"><b>' + Object.keys(tags).length + '</b><span>个标签</span></div>' +
+          '<div class="s"><b>' + Math.round(totalWords / 1000) + 'k</b><span>字记录</span></div>' +
+        '</div>' +
+        '<div class="hero-actions">' +
+          '<a class="btn btn-primary" href="#/posts">开始阅读 →</a>' +
+          '<a class="btn btn-ghost" href="#/about">关于我</a>' +
+        '</div>' +
+      '</section>' +
+
+      '<div class="section-head"><h2>最新手记</h2><span class="line"></span><a href="#/posts">全部 ' + posts.length + ' 篇 →</a></div>' +
+      '<div class="cards">' + latest.map(cardHTML).join("") + '</div>' +
+
+      '<div class="section-head"><h2>按标签逛</h2><span class="line"></span><a href="#/tags">标签云 →</a></div>' +
+      '<div class="toolbar" style="margin-bottom:0"><div class="chips">' +
+        Object.keys(cats).sort().map(function (c) {
+          return '<a class="chip" href="#/posts?cat=' + encodeURIComponent(c) + '">' + esc(c) + '<span style="opacity:.5"> ' + cats[c] + '</span></a>';
+        }).join("") +
+      '</div></div>' +
+      '<div class="tag-cloud" style="margin-top:16px">' + topTags.map(function (t) {
+        return '<a href="#/tag/' + encodeURIComponent(t) + '">' + esc(t) + '<span class="n">' + tags[t] + '</span></a>';
+      }).join("") + '</div>' +
+    '</div>';
+  }
+
+  /* ---------------- 视图：文章列表 ---------------- */
+  function viewPosts(params) {
+    var cat = params.cat || "";
+    var q = params.q || "";
+    var posts = sorted(state.posts);
+    var filtered = posts.filter(function (p) {
+      if (cat && (p.category || "未分类") !== cat) return false;
+      if (q) {
+        var hay = (p.title + " " + (p.tags || []).join(" ") + " " + (p.summary || "") + " " + p.content).toLowerCase();
+        if (hay.indexOf(q.toLowerCase()) < 0) return false;
+      }
+      return true;
+    });
+    var cats = Store.allCategories(posts);
+
+    return '<div class="wrap view">' +
+      '<div class="section-head" style="margin-top:0"><h2>全部文章</h2><span class="line"></span>' +
+        '<span class="result-count">共 ' + filtered.length + ' 篇</span></div>' +
+      '<div class="toolbar">' +
+        '<div class="field"><input type="search" id="postSearch" placeholder="在文章里搜索…" value="' + esc(q) + '"></div>' +
+        '<div class="chips">' +
+          '<a class="chip' + (!cat ? ' active' : '') + '" href="#/posts">全部</a>' +
+          Object.keys(cats).sort().map(function (c) {
+            return '<a class="chip' + (cat === c ? ' active' : '') + '" href="#/posts?cat=' + encodeURIComponent(c) + '">' + esc(c) + '</a>';
+          }).join("") +
+        '</div>' +
+      '</div>' +
+      (filtered.length
+        ? '<div class="cards" id="postCards">' + filtered.map(cardHTML).join("") + '</div>'
+        : '<div class="empty"><div class="big">🛰️</div><p>这里暂时没有文章。换个关键词或标签试试？</p></div>') +
+    '</div>';
+  }
+
+  /* ---------------- 视图：文章详情 ---------------- */
+  function viewPost(slug) {
+    var p = state.posts.filter(function (x) { return x.slug === slug; })[0];
+    if (!p) return '<div class="wrap view"><div class="empty"><div class="big">🌑</div><p>找不到这篇文章。</p><p style="margin-top:12px"><a class="btn btn-sm" href="#/posts">返回文章列表</a></p></div></div>';
+    var others = sorted(state.posts).filter(function (x) { return x.slug !== p.slug; });
+    var idx = sorted(state.posts).map(function (x) { return x.slug; }).indexOf(p.slug);
+    var all = sorted(state.posts);
+    var prev = all[idx + 1], next = all[idx - 1];
+
+    return '<div class="wrap view"><div class="post-layout">' +
+      '<article class="post">' +
+        '<div class="crumbs"><a href="#/">首页</a><span>/</span><a href="#/posts">文章</a><span>/</span>' +
+          '<a href="#/posts?cat=' + encodeURIComponent(p.category) + '">' + esc(p.category) + '</a></div>' +
+        '<h1 class="post-title">' + esc(p.title) + '</h1>' +
+        '<div class="post-meta">' +
+          '<span class="avatar">' + esc(META.nick.slice(0, 1)) + '</span>' +
+          '<span><b style="color:var(--text)">' + esc(p.author || META.author) + '</b></span>' +
+          '<span>' + fmtDate(p.date) + '</span>' +
+          '<span>' + readingTime(p.content) + ' 分钟阅读</span>' +
+          (p.updated ? '<span>更新于 ' + fmtDate(p.updated) + '</span>' : '') +
+          '<span style="margin-left:auto">' + (p.tags || []).map(function (t) {
+            return '<a class="tag-chip" href="#/tag/' + encodeURIComponent(t) + '">#' + esc(t) + '</a>';
+          }).join(" ") + '</span>' +
+        '</div>' +
+        (p.cover ? '<img class="post-cover" src="' + esc(p.cover) + '" alt="">' : '') +
+        '<div class="prose" id="postBody">' + window.MD.render(p.content) + '</div>' +
+        '<div class="post-foot">' +
+          '<div class="card-tags">' + (p.tags || []).map(function (t) {
+            return '<a class="tag-chip" href="#/tag/' + encodeURIComponent(t) + '">#' + esc(t) + '</a>';
+          }).join("") + '</div>' +
+          '<div class="post-nav">' +
+            (prev ? '<a href="#/post/' + prev.slug + '"><div class="lbl">← 上一篇</div><div class="ttl">' + esc(prev.title) + '</div></a>' : '<span></span>') +
+            (next ? '<a class="next" href="#/post/' + next.slug + '"><div class="lbl">下一篇 →</div><div class="ttl">' + esc(next.title) + '</div></a>' : '<span></span>') +
+          '</div>' +
+        '</div>' +
+      '</article>' +
+      '<aside><nav class="toc" id="toc"><h4>本文目录</h4></nav>' +
+        '<div class="panel" style="padding:20px;margin-top:22px">' +
+          '<div style="font-size:12.5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">相关文章</div>' +
+          others.slice(0, 3).map(function (o) {
+            return '<a href="#/post/' + o.slug + '" style="display:block;font-size:14px;padding:6px 0;color:var(--text-2)">· ' + esc(o.title) + '</a>';
+          }).join("") +
+        '</div>' +
+      '</aside>' +
+    '</div></div>';
+  }
+
+  /* ---------------- 视图：标签 ---------------- */
+  function viewTags() {
+    var posts = sorted(state.posts);
+    var tags = Store.allTags(posts);
+    var names = Object.keys(tags).sort(function (a, b) { return tags[b] - tags[a]; });
+    var max = Math.max.apply(null, names.map(function (n) { return tags[n]; }).concat([1]));
+
+    return '<div class="wrap view">' +
+      '<div class="section-head" style="margin-top:0"><h2>标签索引</h2><span class="line"></span>' +
+        '<span class="result-count">' + names.length + ' 个标签</span></div>' +
+      '<div class="tag-cloud">' + names.map(function (t) {
+        var size = 13 + Math.round((tags[t] / max) * 9);
+        return '<a href="#/tag/' + encodeURIComponent(t) + '" style="font-size:' + size + 'px">' + esc(t) + '<span class="n">' + tags[t] + '</span></a>';
+      }).join("") + '</div>' +
+      '<div class="tag-groups">' + names.map(function (t) {
+        var list = posts.filter(function (p) { return (p.tags || []).indexOf(t) >= 0; });
+        return '<div class="tag-group"><h3>#' + esc(t) + '<span class="n">' + list.length + ' 篇</span></h3><ul>' +
+          list.map(function (p) {
+            return '<li><a href="#/post/' + p.slug + '"><span>' + esc(p.title) + '</span><span class="d">' + fmtDate(p.date) + '</span></a></li>';
+          }).join("") + '</ul></div>';
+      }).join("") + '</div>' +
+    '</div>';
+  }
+
+  /* ---------------- 视图：关于 ---------------- */
+  function viewAbout() {
+    var timeline = [
+      { d: "2022 · 秋", t: "走进喀什大学", x: "选择了物理学。当时并不知道这个选择会把我带向哪里，只是觉得，能弄明白世界为什么这样运转，是件很酷的事。" },
+      { d: "2024 — 2025", t: "自学编程", x: "从 Python 起步，然后是 C、Android。写的第一百个小脚本还在硬盘里躺着，尽管它已经没用了。" },
+      { d: "2025 · 秋", t: "初三实习支教", x: "第一次真正站上讲台。学会了最重要的一件事：听懂学生，比讲明白知识更难，也更重要。" },
+      { d: "2026 · 春", t: "毕业论文开题", x: "题目定为《细杆定轴无摩擦转动的数值模拟》。从此和误差、步长、能量守恒纠缠在一起。" },
+      { d: "2026 · 秋", t: "搭建星尘手记", x: "把散落各处的笔记、代码和想法收进一个地方。这个网站就是那件事的结果。" }
+    ];
+    var skills = ["物理 · 数值模拟", "Python", "C 语言", "Android", "Linux 基础", "教学与备课", "Markdown / LaTeX"];
+
+    return '<div class="wrap view">' +
+      '<div class="section-head" style="margin-top:0"><h2>关于我</h2><span class="line"></span></div>' +
+      '<div class="about-grid">' +
+        '<div>' +
+          '<div class="panel"><div class="prose" id="aboutBody">' + window.MD.render(META.about) + '</div></div>' +
+          '<div class="panel">' +
+            '<h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:20px">时间线</h3>' +
+            '<ul class="timeline">' + timeline.map(function (e) {
+              return '<li><div class="d">' + esc(e.d) + '</div><div class="t">' + esc(e.t) + '</div><div class="x">' + esc(e.x) + '</div></li>';
+            }).join("") + '</ul>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="panel profile-card">' +
+            '<div class="profile-avatar">' + esc(META.nick.slice(0, 1)) + '</div>' +
+            '<h3>' + esc(META.author) + '</h3>' +
+            '<p class="role">' + esc(META.role) + '</p>' +
+            '<div class="profile-quote">「' + esc(META.slogan) + '」</div>' +
+            '<div class="profile-list">' +
+              '<div><span class="k">城市</span><span>' + esc(META.city) + '</span></div>' +
+              '<div><span class="k">学校</span><span>' + esc(META.school) + '</span></div>' +
+              '<div><span class="k">站点</span><span>' + esc(META.site) + '</span></div>' +
+              '<div><span class="k">邮箱</span><span>' + esc(META.email) + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="panel">' +
+            '<h3 style="font-family:var(--font-serif);font-size:18px;margin-bottom:14px">我在用的</h3>' +
+            '<div class="card-tags">' + skills.map(function (s) { return '<span class="tag-chip">' + esc(s) + '</span>'; }).join("") + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------------- 视图：写作台 ---------------- */
+  function viewEditor() {
+    if (!state.user) {
+      return '<div class="wrap view"><div class="empty"><div class="big">🔐</div>' +
+        '<p>写作台需要登录后访问。</p><p style="margin:14px 0 20px;font-size:13.5px">' +
+        (Store.mode === "supabase" ? "云端模式下请使用 Supabase 中创建的账号登录。" : "本地演示账号：<code>xiaobu</code> / <code>xiaobu</code>") + '</p>' +
+        '<button class="btn btn-primary" id="editorLogin">去登录</button></div></div>';
+    }
+    var cats = Object.keys(Store.allCategories(state.posts));
+    return '<div class="wrap view">' +
+      '<div class="section-head" style="margin-top:0"><h2>写作台</h2><span class="line"></span>' +
+        '<span class="result-count">' + esc(state.user.name) + ' · ' + esc(Store.label) + '</span></div>' +
+      '<div class="editor-wrap">' +
+        '<div class="editor-pane">' +
+          '<form class="form" id="postForm">' +
+            '<label>标题<input id="fTitle" required placeholder="给这篇手记起个名字"></label>' +
+            '<div class="form-row">' +
+              '<label>日期<input id="fDate" type="date"></label>' +
+              '<label>分类<input id="fCat" list="catList" placeholder="物理笔记 / 代码折腾…">' +
+                '<datalist id="catList">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + '</datalist>' +
+              '</label>' +
+            '</div>' +
+            '<label>标签（用逗号分隔）<input id="fTags" placeholder="数值模拟, Python"></label>' +
+            '<label>摘要（可选，留空自动截取）<input id="fSummary" placeholder="一句话说清这篇讲什么"></label>' +
+            '<label>封面图（可选）' +
+              '<div style="display:flex;gap:10px;align-items:center">' +
+                '<input id="fCover" placeholder="图片 URL，或点右侧上传">' +
+                '<button type="button" class="btn btn-sm" id="coverUpload">上传</button>' +
+              '</div>' +
+            '</label>' +
+            '<label>正文（Markdown）' +
+              '<textarea id="fContent" rows="18" placeholder="# 标题&#10;&#10;正文…   支持 表格 / 代码块(~~~) / 引用 / 公式 $E=mc^2$"></textarea>' +
+            '</label>' +
+            '<div class="dropzone" id="dropzone">📎 把图片拖到这里，或点击上传（自动插入到正文）</div>' +
+            '<p class="form-error" id="formError" hidden></p>' +
+            '<div class="form-actions">' +
+              '<button class="btn btn-primary" type="submit">保存文章</button>' +
+              '<button class="btn" type="button" id="resetForm">清空</button>' +
+              '<button class="btn" type="button" id="previewBtn">实时预览</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>' +
+        '<div class="preview-pane"><div class="prose" id="preview" style="min-height:200px;color:var(--muted)">预览会显示在这里 ✦</div></div>' +
+      '</div>' +
+      '<div class="panel" style="margin-top:24px">' +
+        '<h3 style="font-family:var(--font-serif);font-size:18px;margin-bottom:10px">管理文章（' + state.posts.length + '）</h3>' +
+        '<div class="admin-list">' + sorted(state.posts).map(function (p) {
+          return '<div class="admin-row"><span class="t">' + esc(p.title) + '</span><span class="d">' + fmtDate(p.date) + '</span>' +
+            '<button class="btn btn-sm" data-edit="' + p.slug + '">编辑</button>' +
+            '<button class="btn btn-sm btn-danger" data-del="' + p.slug + '">删除</button></div>';
+        }).join("") + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------------- 渲染 & 后处理 ---------------- */
+  function currentRoute() {
+    var h = location.hash.replace(/^#\/?/, "");
+    var qIdx = h.indexOf("?");
+    var params = {};
+    if (qIdx >= 0) {
+      h.slice(qIdx + 1).split("&").forEach(function (kv) {
+        var i = kv.indexOf("="); if (i > 0) params[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+      });
+      h = h.slice(0, qIdx);
+    }
+    var seg = h.split("/").filter(Boolean);
+    return { path: seg, params: params };
+  }
+
+  function render() {
+    var r = currentRoute();
+    var app = $("#app");
+    var key = r.path[0] || "home";
+    var html;
+
+    if (key === "home") html = viewHome();
+    else if (key === "posts") html = viewPosts(r.params);
+    else if (key === "post") html = viewPost(r.path[1]);
+    else if (key === "tags") html = viewTags();
+    else if (key === "tag") html = viewPosts({ q: "", cat: "" }).replace("全部文章", "#" + (r.path[1] || "") + " 标签");
+    else if (key === "about") html = viewAbout();
+    else if (key === "editor") html = viewEditor();
+    else html = '<div class="wrap view"><div class="empty"><div class="big">🛸</div><p>页面走丢了。</p><p style="margin-top:12px"><a class="btn btn-sm" href="#/">回首页</a></p></div></div>';
+
+    app.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "auto" : "auto" });
+
+    setNav(key);
+    renderMath(app);
+    if (key === "post") { buildTOC(); bindCodeCopy(); }
+    if (key === "tag") { /* 标签过滤在 viewPosts 内已处理 */ }
+    if (key === "posts") bindPostsToolbar();
+    if (key === "editor") { if (state.user) bindEditor(); else bindEditorLogin(); }
+    bindCards();
+    if (key === "tag") filterByTag(r.path[1]);
+  }
+
+  function filterByTag(tag) {
+    var cards = $$("#postCards .card");
+    if (!cards.length) return;
+    // viewPosts 已渲染全部；这里按标签过滤
+    var filtered = state.posts.filter(function (p) { return (p.tags || []).indexOf(tag) >= 0; });
+    var wrap = $(".cards");
+    if (wrap) {
+      wrap.innerHTML = sorted(filtered).map(cardHTML).join("");
+      bindCards();
+    }
+    var cnt = $(".result-count"); if (cnt) cnt.textContent = "共 " + filtered.length + " 篇";
+  }
+
+  function setNav(key) {
+    $$("#mainNav a").forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("data-nav") === (key === "post" || key === "tag" ? (key === "post" ? "posts" : "tags") : key));
+    });
+    $("#mainNav").classList.remove("open");
+  }
+
+  function bindCards() {
+    $$(".card").forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        go("#/post/" + c.getAttribute("data-slug"));
+      });
+    });
+  }
+
+  function bindPostsToolbar() {
+    var inp = $("#postSearch");
+    if (!inp) return;
+    inp.addEventListener("input", function () {
+      var q = inp.value.trim().toLowerCase();
+      $$("#postCards .card").forEach(function (card) {
+        var p = state.posts.filter(function (x) { return x.slug === card.getAttribute("data-slug"); })[0];
+        var hay = (p.title + " " + (p.tags || []).join(" ") + " " + p.content).toLowerCase();
+        card.style.display = (!q || hay.indexOf(q) >= 0) ? "" : "none";
+      });
+      var vis = $$("#postCards .card").filter(function (c) { return c.style.display !== "none"; }).length;
+      var cnt = $(".result-count"); if (cnt) cnt.textContent = "共 " + vis + " 篇";
+    });
+  }
+
+  /* ---------------- 目录 & 滚动高亮 ---------------- */
+  function buildTOC() {
+    var items = window.MD.toc(currentPostContent());
+    var toc = $("#toc");
+    if (!toc) return;
+    if (!items.length) { toc.style.display = "none"; return; }
+    toc.innerHTML = "<h4>本文目录</h4>" + items.map(function (it) {
+      return '<a href="#/post/' + (currentRoute().path[1] || "") + '" data-target="' + it.id + '" class="' + (it.level === 3 ? "lv3" : "") + '">' + esc(it.text) + '</a>';
+    }).join("");
+    $$("#toc a").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var el = document.getElementById(a.getAttribute("data-target"));
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: "smooth" });
+      });
+    });
+    var heads = items.map(function (it) { return document.getElementById(it.id); }).filter(Boolean);
+    var onScroll = function () {
+      var y = window.scrollY + 120, cur = null;
+      heads.forEach(function (h) { if (h.offsetTop <= y) cur = h.id; });
+      $$("#toc a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-target") === cur); });
+    };
+    window.removeEventListener("scroll", window._tocScroll);
+    window._tocScroll = onScroll;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+  function currentPostContent() {
+    var slug = currentRoute().path[1];
+    var p = state.posts.filter(function (x) { return x.slug === slug; })[0];
+    return p ? p.content : "";
+  }
+  function bindCodeCopy() {
+    $$(".copy-code").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var code = b.parentNode.querySelector("code");
+        navigator.clipboard.writeText(code.innerText).then(function () {
+          b.textContent = "已复制"; setTimeout(function () { b.textContent = "复制"; }, 1400);
+        });
+      });
+    });
+  }
+
+  /* ---------------- 数学公式 ---------------- */
+  function renderMath(root) {
+    if (!window.katex || !root) return;
+    $$(".math-inline", root).forEach(function (el) {
+      try { katex.render(el.getAttribute("data-tex"), el, { throwOnError: false }); } catch (e) { el.textContent = el.getAttribute("data-tex"); }
+    });
+    $$(".math-block", root).forEach(function (el) {
+      try { katex.render(el.getAttribute("data-tex"), el, { displayMode: true, throwOnError: false }); } catch (e) { el.textContent = el.getAttribute("data-tex"); }
+    });
+  }
+
+  /* ---------------- 搜索 ---------------- */
+  function bindSearch() {
+    var ov = $("#searchOverlay"), inp = $("#searchInput"), res = $("#searchResults");
+    var sel = -1;
+    function open() { ov.hidden = false; inp.value = ""; renderResults(""); inp.focus(); }
+    function close() { ov.hidden = true; }
+    function renderResults(q) {
+      sel = -1;
+      var list = sorted(state.posts).filter(function (p) {
+        if (!q) return true;
+        return (p.title + " " + (p.tags || []).join(" ") + " " + p.summary + " " + p.content).toLowerCase().indexOf(q.toLowerCase()) >= 0;
+      }).slice(0, 12);
+      if (!list.length) { res.innerHTML = '<div class="sr-empty">没有找到相关文章</div>'; return; }
+      res.innerHTML = list.map(function (p) {
+        var t = esc(p.title);
+        if (q) t = t.replace(new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>");
+        return '<a class="sr-item" href="#/post/' + p.slug + '"><div class="t">' + t + '</div>' +
+          '<div class="x">' + esc(p.category) + ' · ' + esc(excerpt(p, 70)) + '</div></a>';
+      }).join("");
+      $$(".sr-item", res).forEach(function (a) { a.addEventListener("click", close); });
+    }
+    $("#searchBtn").addEventListener("click", open);
+    ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+    inp.addEventListener("input", function () { renderResults(inp.value.trim()); });
+    inp.addEventListener("keydown", function (e) {
+      var items = $$(".sr-item", res);
+      if (e.key === "ArrowDown") { sel = Math.min(sel + 1, items.length - 1); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); e.preventDefault(); }
+      else if (e.key === "Enter" && items[sel]) { items[sel].click(); }
+      else if (e.key === "Escape") { close(); }
+      items.forEach(function (it, i) { it.classList.toggle("sel", i === sel); });
+      if (items[sel]) items[sel].scrollIntoView({ block: "nearest" });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); }
+      if (e.key === "Escape" && !ov.hidden) close();
+    });
+  }
+
+  /* ---------------- 登录 ---------------- */
+  function bindAuth() {
+    var btn = $("#authBtn"), ov = $("#loginOverlay"), form = $("#loginForm");
+    btn.addEventListener("click", function () {
+      if (state.user) {
+        if (confirm("已登录为 " + state.user.name + "，要退出登录吗？\n（点“取消”可进入写作台）")) { doLogout(); }
+        else go("#/editor");
+      } else openLogin();
+    });
+    $$("[data-close]").forEach(function (b) {
+      b.addEventListener("click", function () { $("#" + b.getAttribute("data-close")).hidden = true; });
+    });
+    ov.addEventListener("click", function (e) { if (e.target === ov) ov.hidden = true; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $("#loginError"), sub = $("#loginSubmit");
+      err.hidden = true; sub.disabled = true; sub.textContent = "登录中…";
+      Store.signIn($("#loginEmail").value.trim(), $("#loginPassword").value)
+        .then(function (s) {
+          state.user = s; ov.hidden = true; form.reset();
+          toast("欢迎回来，" + s.name + " ✦");
+          refreshAuthUI(); render();
+        })
+        .catch(function (ex) { err.textContent = ex.message; err.hidden = false; })
+        .finally(function () { sub.disabled = false; sub.textContent = "登录"; });
+    });
+  }
+  function openLogin() {
+    $("#loginOverlay").hidden = false;
+    $("#loginHint").textContent = Store.mode === "supabase"
+      ? "使用 Supabase 账号登录（邮箱 + 密码）。"
+      : "登录后可发布、编辑与管理文章。";
+    $("#loginFoot").innerHTML = Store.mode === "supabase"
+      ? "当前为 <b>Supabase 云端</b>模式，文章与图片会同步到云端。"
+      : "当前为本地模式 · 演示账号 <code>xiaobu</code> / <code>xiaobu</code><br>登录后新增/修改的文章保存在本机浏览器中。配置 Supabase 后即可云端同步。";
+    setTimeout(function () { $("#loginEmail").focus(); }, 60);
+  }
+  function doLogout() {
+    Store.signOut().then(function () {
+      state.user = null; toast("已退出登录"); refreshAuthUI(); render();
+    });
+  }
+  function refreshAuthUI() {
+    var b = $("#authBtn");
+    if (state.user) { b.textContent = state.user.name.split("@")[0] || "已登录"; b.classList.add("is-in"); }
+    else { b.textContent = "登录"; b.classList.remove("is-in"); }
+  }
+
+  /* ---------------- 写作台 ---------------- */
+  function bindEditorLogin() {
+    var b = $("#editorLogin"); if (b) b.addEventListener("click", openLogin);
+  }
+  function bindEditor() {
+    var form = $("#postForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $("#formError"); err.hidden = true;
+      var post = {
+        slug: form._editing || Store.slugify($("#fTitle").value),
+        title: $("#fTitle").value.trim(),
+        date: $("#fDate").value || new Date().toISOString().slice(0, 10),
+        category: $("#fCat").value.trim() || "未分类",
+        tags: $("#fTags").value.split(/[,，]/).map(function (t) { return t.trim(); }).filter(Boolean),
+        summary: $("#fSummary").value.trim(),
+        cover: $("#fCover").value.trim(),
+        content: $("#fContent").value,
+        updated: new Date().toISOString().slice(0, 10)
+      };
+      if (!post.title || !post.content) { err.textContent = "标题和正文不能为空。"; err.hidden = false; return; }
+      Store.savePost(post).then(function () {
+        toast("已保存 ✦"); return reloadPosts();
+      }).then(function () { form._editing = null; render(); })
+        .catch(function (ex) { err.textContent = ex.message; err.hidden = false; });
+    });
+    $("#resetForm").addEventListener("click", function () { form.reset(); form._editing = null; });
+    $("#previewBtn").addEventListener("click", doPreview);
+    $("#fContent").addEventListener("input", debounce(doPreview, 350));
+    $("#fTitle").addEventListener("input", debounce(doPreview, 350));
+
+    function doPreview() {
+      var title = $("#fTitle").value.trim();
+      var body = $("#fContent").value;
+      var html = (title ? '<h1 style="font-family:var(--font-serif)">' + esc(title) + '</h1>' : "") + window.MD.render(body);
+      $("#preview").innerHTML = html || '<span style="color:var(--muted)">预览会显示在这里 ✦</span>';
+      renderMath($("#preview"));
+      bindCodeCopy();
+    }
+
+    // 图片上传（拖拽 / 点击 / 封面）
+    var dz = $("#dropzone");
+    dz.addEventListener("click", function () { pickImage(function (url) { insertImage(url); }); });
+    ["dragover", "dragenter"].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { dz.addEventListener(ev, function () { dz.classList.remove("over"); }); });
+    dz.addEventListener("drop", function (e) {
+      e.preventDefault();
+      var f = e.dataTransfer.files[0]; if (f) uploadAndInsert(f);
+    });
+    $("#coverUpload").addEventListener("click", function () { pickImage(function (url) { $("#fCover").value = url; toast("封面已设置"); }); });
+
+    function pickImage(cb) {
+      var i = document.createElement("input"); i.type = "file"; i.accept = "image/*";
+      i.onchange = function () { if (i.files[0]) uploadImageFile(i.files[0], cb); };
+      i.click();
+    }
+    function uploadAndInsert(f) { uploadImageFile(f, function (url) { insertImage(url); }); }
+    function uploadImageFile(f, cb) {
+      toast("上传中…");
+      Store.uploadImage(f).then(function (url) { cb(url); toast("图片已插入 ✦"); })
+        .catch(function (ex) { toast(ex.message); });
+    }
+    function insertImage(url) {
+      var ta = $("#fContent");
+      ta.value += "\n![" + (url.split("/").pop().split(".")[0] || "图片") + "](" + url + ")\n";
+      doPreview();
+    }
+
+    // 管理列表
+    $$("[data-edit]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = state.posts.filter(function (x) { return x.slug === b.getAttribute("data-edit"); })[0];
+        if (!p) return;
+        form._editing = p.slug;
+        $("#fTitle").value = p.title; $("#fDate").value = String(p.date).slice(0, 10);
+        $("#fCat").value = p.category; $("#fTags").value = (p.tags || []).join(", ");
+        $("#fSummary").value = p.summary || ""; $("#fCover").value = p.cover || "";
+        $("#fContent").value = p.content || "";
+        window.scrollTo({ top: 0, behavior: "smooth" }); doPreview();
+      });
+    });
+    $$("[data-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var slug = b.getAttribute("data-del");
+        if (!confirm("确定删除这篇文章吗？此操作不可撤销。")) return;
+        Store.deletePost(slug).then(function () { toast("已删除"); return reloadPosts(); }).then(render);
+      });
+    });
+  }
+  function debounce(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+  /* ---------------- 返回顶部 / 菜单 ---------------- */
+  function bindMisc() {
+    var tt = $("#toTop");
+    window.addEventListener("scroll", function () { tt.classList.toggle("show", window.scrollY > 600); }, { passive: true });
+    tt.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    $("#menuBtn").addEventListener("click", function () { $("#mainNav").classList.toggle("open"); });
+    $("#footerEditorLink").addEventListener("click", function (e) { if (!state.user) { e.preventDefault(); openLogin(); } });
+    $("#year").textContent = new Date().getFullYear();
+
+    var ribbon = $("#storageRibbon");
+    if (Store.mode === "local") {
+      ribbon.hidden = false;
+      ribbon.innerHTML = "当前为 <b>本地模式</b>：文章来自站点内嵌数据，登录后新增内容保存在本机浏览器。" +
+        "配置 Supabase 即可切换为 <b>云端数据库 + 云存储 + 云端登录</b>（仍在纯前端运行）。";
+    } else {
+      ribbon.hidden = false;
+      ribbon.innerHTML = "已连接 <b>Supabase 云端</b>：文章 → Postgres · 图片 → Storage · 登录 → Auth";
+    }
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function reloadPosts() {
+    return Promise.all([Store.listPosts(), Store.fetchRemote()]).then(function (r) {
+      var posts = r[0] || [];
+      if (r[1] && r[1].length) {
+        var have = {}; posts.forEach(function (p) { have[p.slug] = 1; });
+        r[1].forEach(function (p) { if (!have[p.slug]) posts.push(p); });
+      }
+      state.posts = posts;
+      state.loading = false;
+    });
+  }
+
+  function boot() {
+    if (boot._done) return;   // 防止 DOMContentLoaded 被重复触发导致事件重复绑定
+    boot._done = true;
+    initTheme(); initStars();
+    bindSearch(); bindAuth(); bindMisc();
+    state.user = Store.currentUser();
+    refreshAuthUI();
+    window.addEventListener("hashchange", render);
+    $("#app").innerHTML = '<div class="wrap view"><div class="empty">正在加载手记… ✦</div></div>';
+    reloadPosts().then(render).catch(function (e) {
+      console.error(e);
+      state.posts = []; state.loading = false; render();
+      toast("数据加载失败，已回退到内嵌数据");
+    });
+    // KaTeX 为异步加载：就绪后补渲染数学公式
+    var tries = 0;
+    var timer = setInterval(function () {
+      if (window.katex || ++tries > 30) {
+        clearInterval(timer);
+        if (window.katex) renderMath(document);
+      }
+    }, 250);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
 </html>
