@@ -1,103 +1,136 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小布</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-    color: #e0e0e0;
-    min-height: 100vh;
-    line-height: 1.7;
-  }
-  .stars {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 0;
-    background: radial-gradient(1px 1px at 20% 30%, #fff, transparent),
-                radial-gradient(1px 1px at 40% 70%, #fff, transparent),
-                radial-gradient(1px 1px at 60% 20%, #fff, transparent),
-                radial-gradient(1px 1px at 80% 50%, #fff, transparent),
-                radial-gradient(1.5px 1.5px at 30% 80%, #fff, transparent);
-    animation: twinkle 4s ease-in-out infinite;
-  }
-  @keyframes twinkle { 0%,100%{opacity:.4} 50%{opacity:1} }
-  .container { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 60px 24px; }
-  .avatar {
-    width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 24px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 52px; font-weight: 700; color: #fff;
-    box-shadow: 0 8px 30px rgba(102,126,234,.4);
-    border: 3px solid rgba(255,255,255,.2);
-  }
-  h1 { text-align: center; font-size: 32px; color: #fff; margin-bottom: 6px; letter-spacing: 1px; }
-  .sub { text-align: center; color: #aab; font-size: 15px; margin-bottom: 36px; }
-  .card {
-    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
-    border-radius: 16px; padding: 24px 28px; margin-bottom: 20px;
-    backdrop-filter: blur(6px);
-    transition: transform .2s, box-shadow .2s;
-  }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
-  .card h2 { font-size: 20px; color: #9dabff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-  .card p, .card li { color: #d0d0e0; font-size: 15px; }
-  ul { padding-left: 20px; }
-  li { margin-bottom: 6px; }
-  .tag { display: inline-block; background: rgba(102,126,234,.2); color: #aab4ff;
-    border-radius: 20px; padding: 3px 12px; font-size: 13px; margin: 4px 4px 0 0; }
-  .quote { font-style: italic; color: #c0c0d8; border-left: 3px solid #667eea; padding-left: 14px; margin-top: 10px; }
-  .footer { text-align: center; color: #666; font-size: 13px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.08); }
-  .footer a { color: #9dabff; text-decoration: none; }
-  @media (max-width: 600px) {
-    .container { padding: 40px 16px; }
-    h1 { font-size: 26px; }
-    .avatar { width: 96px; height: 96px; font-size: 40px; }
-  }
-</style>
+<html lang="zh-CN" data-theme="light" data-page-node-id="i7HaZMgnDgoMWSCdKQ1S5O">
+<head data-page-node-id="RX0VjE8arcLyBQ1ZuNbbzL">
+<meta charset="UTF-8" data-page-node-id="HVOEqOd5LWddchfu9TQ4J1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="3jiAM7ToXcD3RTYXpcVVKx">
+<meta name="description" content="星尘手记 —— 小布（阿布都扎依尔）的个人博客：物理笔记、教学随笔、代码折腾与生活碎片。" data-page-node-id="ekO8zOUigsMY8zlCC06Mub">
+<meta name="author" content="阿布都扎依尔 · 小布" data-page-node-id="FQlPBaphTBiBJCENYuwywv">
+<title>星尘手记 · 小布的博客</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" data-page-node-id="GUpDF0ROHGcMRrGeLbHI4B">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" data-page-node-id="RRZV7W33gnGyFl9BCSlnOP">
+<link rel="stylesheet" href="assets/css/style.css" data-page-node-id="i0WjYcvtW1ykmPp4ujsGYG">
+<link rel="stylesheet" id="katexCss"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+      crossorigin="anonymous" referrerpolicy="no-referrer" data-page-node-id="GSYG4et65Gqx81MFKWwu7O">
 </head>
-<body>
-<div class="stars"></div>
-<div class="container">
-  <div class="avatar">布布</div>
-  <h1>阿布</h1>
-  <p class="sub">小布 · 未来正在加载中</p>
+<body data-page-node-id="3yrx1bwl6kYOzxj0a0DGJo">
 
-  <div class="card">
-    <h2>🌌 关于我</h2>
-    <p>一名即将毕业的物理专业学生，正在认真学着成为一位好老师。曾在初三实习支教，现在也在给初中的孩子辅导数学物理。我相信每个孩子都值得被耐心对待。</p>
-    <p class="quote">"那些打不死我的，都在打我呢。"</p>
-  </div>
+<!-- 星空背景层 -->
+<div class="starfield" id="starfield" aria-hidden="true" data-page-node-id="sRv5oOzVXtiZpmCC4BiBTG"></div>
+<div class="aurora" aria-hidden="true" data-page-node-id="P6qaVfhr17K8oDlow2jnsS"></div>
 
-  <div class="card">
-    <h2>🔭 我喜欢的</h2>
-    <div>
-      <span class="tag">物理学</span><span class="tag">Python</span><span class="tag">编程</span>
-      <span class="tag">夜空与星辰</span><span class="tag">纯音乐</span><span class="tag">教学</span>
+<!-- 顶部导航 -->
+<header class="site-header" id="siteHeader" data-page-node-id="h8kbNIGcpKCadGwZV4F5Hj">
+  <div class="wrap header-inner" data-page-node-id="LtFS6KRDHjQqPOHoMuQDnd">
+    <a class="brand" href="#/" aria-label="返回首页" data-page-node-id="LCD5bCmwVktNXb3CtfBLGW">
+      <span class="brand-mark" data-page-node-id="mRP31FpijtBibuanvKzaqv">✦</span>
+      <span class="brand-text" data-page-node-id="kbMDYU3UhcCffribFtsynu">
+        <b data-page-node-id="xNMALYys3oWZ4YuH8Wji8q">星尘手记</b>
+        <i data-page-node-id="wYitPQUypdS7xyLxyLDH68">小布 · Stardust Notes</i>
+      </span>
+    </a>
+
+    <nav class="nav" id="mainNav" data-page-node-id="KCVPSUefTCrSsnTdXA3Vat">
+      <a href="#/" data-nav="home" data-page-node-id="bIIo2xpcjWz75TIFFqL2qJ">首页</a>
+      <a href="#/posts" data-nav="posts" data-page-node-id="5Qk5zIX6CTscuR3R9Pyh69">文章</a>
+      <a href="#/tags" data-nav="tags" data-page-node-id="OQV4G2Jvo56qiP99AOBHdZ">标签</a>
+      <a href="#/about" data-nav="about" data-page-node-id="RBHhtvdALuO9rMCWxQpEvf">关于</a>
+    </nav>
+
+    <div class="header-tools" data-page-node-id="OCpDPcLVxPNbHIHrsfmm95">
+      <button class="icon-btn" id="searchBtn" title="搜索 (/) " aria-label="搜索" data-page-node-id="QA2VsZGGahqrswlOQgil4r">
+        <svg viewBox="0 0 24 24" width="18" height="18" data-page-node-id="7HfbSbKevlWcA7EPWZLwDt"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 4.2 12.6L20 21" data-page-node-id="x4AKyf8LGqwVQMvuOnhRHb"/><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="FhUwlKARCRCe0bhqMw6sgi"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题" data-page-node-id="ZHmrBYtAKyV4PDvu2WiF8i">
+        <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" data-page-node-id="oPmgCRvka9yFUGBtCiWwnM"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="1VgQ72KUg3cKp8vYeYZ2eY"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="CliOBOfRSpKvLJZuB6WTTv"><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" data-page-node-id="zf1nsMVJN6tQQJhmOB9EWZ"/></g></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" data-page-node-id="K33f4jCnUbThkN7WNCKV7J"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-page-node-id="gyrfuJP9dgfGLDPdLghgof"/></svg>
+      </button>
+      <button class="btn-login" id="authBtn" data-page-node-id="1hBwSettJcrZ8X44HRIq6q">登录</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="菜单" data-page-node-id="wWdRitfiDd6THsqSFJvyOp">
+        <svg viewBox="0 0 24 24" width="20" height="20" data-page-node-id="RUe537VvJN1tgJW1aOGdMd"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="HzUKZOUtjD8pWhTtW6Ysj1"><path d="M3 6h18M3 12h18M3 18h18" data-page-node-id="VYBqaznVPdwXbFGWFcJ50z"/></g></svg>
+      </button>
     </div>
   </div>
+  <div class="storage-ribbon" id="storageRibbon" hidden data-page-node-id="4RsPc5CEoMbtrxzAAaoQuH"></div>
+</header>
 
-  <div class="card">
-    <h2>🎯 正在做的事</h2>
-    <ul>
-      <li>学习物理教育，为成为好老师努力</li>
-      <li>给初中生辅导数学与物理</li>
-      <li>自学编程，探索更多可能</li>
-      <li>一点一点，把未来搭建起来</li>
-    </ul>
+<!-- 主内容区 -->
+<main id="app" class="app" data-page-node-id="YjHOpmH6c5Cr6SqGIw950P"></main>
+
+<!-- 页脚 -->
+<footer class="site-footer" data-page-node-id="MH66i9BTCzADFYdzvm5dEH">
+  <div class="wrap footer-inner" data-page-node-id="vPQQpOsupCrN2jwTELQL4N">
+    <div class="footer-brand" data-page-node-id="MlLwFVHIpCHhTxpFHF8pZj">
+      <span class="brand-mark" data-page-node-id="Q9DWaIyreHXnSnqvrGvp7z">✦</span> 星尘手记
+      <p data-page-node-id="5dPEAapiiwgkvsq9LD7EPa">愿我们都能成为温柔而坚定的人。</p>
+    </div>
+    <div class="footer-cols" data-page-node-id="2GDhD43cmEBBAEOrr4k99A">
+      <div data-page-node-id="gAWSeucvEUIfAmwrh5yvrF">
+        <h4 data-page-node-id="lY0ufu9lBpYmKQs0C2a5in">导航</h4>
+        <a href="#/posts" data-page-node-id="SqfnkxYc3p4m4tHOE5UfOF">全部文章</a>
+        <a href="#/tags" data-page-node-id="zkZI6NNuwMyb2quoYuKQ51">标签索引</a>
+        <a href="#/about" data-page-node-id="syUDvMDnwfnKiRKbkWye0B">关于我</a>
+      </div>
+      <div data-page-node-id="5yWjWApBsXeiG7EMCvXubE">
+        <h4 data-page-node-id="A2JdMDjuW4wQYGWHPASRyi">主题</h4>
+        <span data-page-node-id="2GuxoiV0AMtNnUV2uKNJNz">物理 · 教学 · 代码</span>
+        <span data-page-node-id="qauB6i7EaJqfS3RrLHyvpo">夜空与星辰</span>
+      </div>
+      <div data-page-node-id="TQMFZyo7q9EsZOdBlPKnRG">
+        <h4 data-page-node-id="rEAI7MXU62tqnhKI80eudV">站点</h4>
+        <a href="#/editor" id="footerEditorLink" data-page-node-id="kKYfamT5Jus45xKFWEUuTK">写作台</a>
+        <span id="footerStorage" data-page-node-id="hj0aL1GdbnLC1L2qU8sv5i">本地模式</span>
+      </div>
+    </div>
   </div>
-
-  <div class="card">
-    <h2>💌 一句心里话</h2>
-    <p>感谢每一个在灰暗时刻没有放弃的人，包括我自己。愿我们都能成为温柔而坚定的人。</p>
+  <div class="wrap footer-bottom" data-page-node-id="yRGIAjfBlkWN9SxOm8f09N">
+    <span data-page-node-id="tCy9CKFd1OhKSlFjZNmmye">© <span id="year" data-page-node-id="Du7rDsohwPUnylFLQWUD3O"></span> 阿布都扎依尔（小布）· 星尘手记</span>
+    <span class="dot" data-page-node-id="FaP4Gc8r4w6Dpo8lXhagpA">·</span>
+    <span data-page-node-id="CURyLauON9ClbzScyFECmG">用 ❤ 与星辰搭建</span>
   </div>
+</footer>
 
-  <div class="footer">
-    <p>© 2026 小布 ·  · 用 ❤️ 与星辰制作</p>
-    <p><a href="#">xiaobu.icu</a></p>
+<!-- 返回顶部 -->
+<button id="toTop" class="to-top" title="返回顶部" aria-label="返回顶部" data-page-node-id="6CzI7FPnlFAH6eaN1jhnHa">↑</button>
+
+<!-- 搜索面板 -->
+<div class="overlay" id="searchOverlay" hidden data-page-node-id="hwjMFxq0LGAQdqKqSWlahs">
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索文章" data-page-node-id="A3efp4HeWark2eG5bSUiqX">
+    <div class="search-input-row" data-page-node-id="rTBgMCx4EWx8tn3mtZihul">
+      <svg viewBox="0 0 24 24" width="20" height="20" data-page-node-id="loT6CQoTbjfVHHAqUXD6AA"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="hFMpUiVCOw279JDmQIuSi6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 21l-4.2-4.2" data-page-node-id="U7gKNYGzu45e9vgM1icP0t"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索标题、标签或正文…" autocomplete="off" data-page-node-id="rrzMqrentmdv3CF02owbfc">
+      <kbd data-page-node-id="LG0KkzoGGrKh0Mg2tdZHA5">ESC</kbd>
+    </div>
+    <div class="search-results" id="searchResults" data-page-node-id="1Os30PDMfijMItpeZUeZMZ"></div>
   </div>
 </div>
+
+<!-- 登录弹窗 -->
+<div class="overlay" id="loginOverlay" hidden data-page-node-id="nxN0HglFyEb27mk6wRh7PJ">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="登录" data-page-node-id="oIMM5AbBDubt8HB5ubnVma">
+    <button class="modal-close" data-close="loginOverlay" aria-label="关闭" data-page-node-id="J0y3uyZ0um0gCIIY27atpK">×</button>
+    <h3 class="modal-title" data-page-node-id="eeTuBJp1jUNMWevUCuN16e">登录写作台</h3>
+    <p class="modal-sub" id="loginHint" data-page-node-id="y4IFfTuAL2s8cGJkltqZol">登录后可发布、编辑与管理文章。</p>
+    <form id="loginForm" class="form" data-page-node-id="AD4w9GM1wduFG6RFVqye8x">
+      <label data-page-node-id="VdP7iZ98PPUMlnINBF1owY">邮箱 / 用户名
+        <input id="loginEmail" type="text" required autocomplete="username" placeholder="you@example.com" data-page-node-id="EWovZiCpIMUqfpDWZecfIP">
+      </label>
+      <label data-page-node-id="DzVuFovQiMtca9eZAuQLar">密码
+        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" data-page-node-id="wPHsxjupXBXMVAICuXyRAc">
+      </label>
+      <p class="form-error" id="loginError" hidden data-page-node-id="sMztrfbW0rhYkeMIXRp2Ze"></p>
+      <button class="btn btn-primary btn-block" type="submit" id="loginSubmit" data-page-node-id="v94C6jU1crM9eBLixBRu6r">登录</button>
+    </form>
+    <p class="modal-foot" id="loginFoot" data-page-node-id="HoVpQuIZuCDqM5PmiB8jzJ"></p>
+  </div>
+</div>
+
+<!-- 脚本 -->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/markdown.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cloud.js"></script>
+<script src="assets/js/app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
 </html>
